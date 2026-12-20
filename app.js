@@ -72,38 +72,55 @@ const cammino = p => p.slice(1).map((b, i) => {
   const a = p[i], dx = b[0] - a[0], dy = b[1] - a[1];
   return `M${a[0]} ${a[1]}Q${(a[0] + dx / 2 - dy * .16).toFixed(1)} ${(a[1] + dy / 2 + dx * .16).toFixed(1)} ${b[0]} ${b[1]}`;
 }).join('');
-function carta(n, segni, rotta) {
-  const M = MAPPE[n], [y0, h] = M.v, d = rotta.length > 1 ? cammino(rotta.map(k => M.pt[k])) : '';
+function carta(n, segni, rotta, vista) {
+  const M = MAPPE[n], [y0, h] = vista || M.v, d = rotta.length > 1 ? cammino(rotta.map(k => M.pt[k])) : '';
   const punti = segni.map(x => {
     const [px, py] = M.pt[x.p], st = `left:${(px / 3.9).toFixed(2)}%;top:${((py - y0) / h * 100).toFixed(2)}%`;
     const cls = `segno${px > 215 ? ' sx' : ''}${x.fisso ? ' fisso' : ''}`, den = `<i>${icona(x.s)}</i><b>${esc(x.nome)}</b>`;
     return x.href ? `<a class="${cls}" style="${st}" href="${x.href}" aria-label="${esc(x.nome)}">${den}</a>`
       : `<button class="${cls}" style="${st}" data-punto="${x.p}" aria-label="${esc(x.nome)}"${x.ora ? ' aria-current="true"' : ''}>${den}</button>`;
   }).join('');
-  return `<div class="carta${M.mare ? ' mare' : ''}"><svg class="terreno" viewBox="0 ${y0} 390 ${h}" aria-hidden="true"><defs><pattern id="tratto" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 2H4"/></pattern></defs>${M.svg}${d ? `<path class="alone" d="${d}"/><path class="rotta" d="${d}"/>` : ''}</svg>${punti}</div>`;
+  return `<div data-carta="${n}" class="carta${M.mare ? ' mare' : ''}"><svg class="terreno" viewBox="0 ${y0} 390 ${h}" aria-hidden="true"><defs><pattern id="tratto" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 2H4"/></pattern></defs>${M.svg}${d ? `<path class="alone" d="${d}"/><path class="rotta" d="${d}"/>` : ''}</svg>${punti}</div>`;
 }
 
 /* ---------- la scheda del taccuino: una tappa alla volta ---------- */
 let giorno = null, tp = 0;
 const nomeT = t => t.luogo ? LUOGHI[t.luogo].nome : t.nome;
 /* null se non è oggi, altrimenti la tappa in corso (-1 se la giornata non è cominciata) */
-const inCorso = g => { const q = adesso(g.tz); if (q.data !== iso(g)) return null; let k = -1; g.tappe.forEach((t, j) => { if (t.t <= q.ora) k = j }); return k };
+const inCorso = g => { const q = adesso(g.tz); if (q.data !== iso(g)) return null; let k = -1; g.tappe.forEach((t, j) => { if ((t.bk || t.t) <= q.ora) k = j }); return k };
+/* la mappa segue la tappa: i viaggi lunghi si vedono sulla carta del paese o del volo */
+const mappaDi = (g, t) => t.mappa || g.mappa;
+const CITTA = { mxp: 'Malpensa', del: 'Delhi', bkk: 'Bangkok', siri2: 'Bangkok', cnx: 'Chiang Mai', chediluang: 'Chiang Mai', urt: 'Surat Thani', 'staz-ayu': 'Ayutthaya', diga: 'Il lago', krabi: 'Krabi', nature: 'Koh Lanta', erawan: 'Erawan' };
+const nomeP = (g, t) => /^(paese|volo)$/.test(mappaDi(g, t)) && CITTA[t.p] || nomeT(t);
+function cartaDi(g) {
+  const att = g.tappe[tp], n = mappaDi(g, att), T = g.tappe.filter(t => t.p && mappaDi(g, t) === n), visti = {};
+  T.forEach(t => [t.da, t.p].forEach(p => { if (p && !visti[p]) visti[p] = { p, s: segnoDi(t), nome: p === t.p ? nomeP(g, t) : CITTA[p] } }));
+  if (att.p) visti[att.p] = { p: att.p, s: segnoDi(att), nome: nomeP(g, att), ora: 1 };
+  const rotta = T.flatMap(t => [t.da, t.p]).filter(Boolean), o = n === g.mappa && g.oltre;
+  if (o) { visti[o[0]] = { p: o[0], s: 'aereo', nome: o[1], fisso: 1, href: '#giorno/' + o[2] }; rotta.push(o[0]) }
+  return carta(n, Object.values(visti), rotta.filter((p, j, a) => p !== a[j - 1]), g.vista && g.vista[n]);
+}
 function scheda() {
-  const g = giorno, t = g.tappe[tp], L = t.luogo && LUOGHI[t.luogo], n = g.tappe[tp + 1], k = inCorso(g);
+  const g = giorno, t = g.tappe[tp], L = t.luogo && LUOGHI[t.luogo], n = g.tappe[tp + 1], k = inCorso(g), dopo = GIORNI[GIORNI.indexOf(g) + 1];
   const pr = Object.fromEntries((L && L.pratico) || []), ce = [['Prezzo', pr.Prezzo], ['Tempo', pr.Tempo]].filter(x => x[1]);
   return `<header><div class="su"><span>${k !== null && k === tp ? 'Adesso' : k !== null && tp === k + 1 ? 'Tra poco' : `Tappa ${tp + 1} di ${g.tappe.length}`}</span><span>${g.g} ${g.n}</span></div><time>${ora(t.t)}</time></header>
   <div class="corpo quadretti"><h2>${esc(nomeT(t))}</h2><p>${esc(t.txt)}</p></div>
-  <dl class="celle">${ce.map(([a, b]) => `<div${ce.length === 1 ? ' class="larga"' : ''}><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}<div class="larga"><dt>Poi</dt><dd>${n ? `${ora(n.t)}, ${esc(nomeT(n))}` : 'La giornata finisce qui'}</dd></div></dl>
+  <dl class="celle">${ce.map(([a, b]) => `<div${ce.length === 1 ? ' class="larga"' : ''}><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}<div class="larga"><dt>Poi</dt><dd>${n ? `${ora(n.t)}, ${esc(nomeT(n))}` : dopo ? `Domani, ${ora(dopo.tappe[0].t)}: ${esc(nomeT(dopo.tappe[0]))}` : 'Siete a casa'}</dd></div></dl>
   ${tasti(t, L)}
-  <div class="passi"><button data-passo="-1" aria-label="Tappa precedente"${tp ? '' : ' disabled'}><svg viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6"/></svg></button>${L ? `<a href="#luogo/${t.luogo}">Leggi la scheda</a>` : `<span class="cifra">${tp + 1}/${g.tappe.length}</span>`}<button data-passo="1" aria-label="Tappa successiva"${n ? '' : ' disabled'}><svg viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></svg></button></div>`;
+  <div class="passi"><button data-passo="-1" aria-label="Tappa precedente"${tp ? '' : ' disabled'}><svg viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6"/></svg></button>${L ? `<a href="#luogo/${t.luogo}">Leggi la scheda</a>` : `<span class="cifra">${tp + 1}/${g.tappe.length}</span>`}${!n && dopo ? `<a href="#giorno/${dopo.n}" aria-label="Vai a ${dopo.g.toLowerCase()} ${dopo.n}"><svg viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></svg></a>` : `<button data-passo="1" aria-label="Tappa successiva"${n ? '' : ' disabled'}><svg viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></svg></button>`}</div>`;
 }
 function vai(j) {
   tp = Math.max(0, Math.min(giorno.tappe.length - 1, j)); $('.scheda').innerHTML = scheda();
-  const t = giorno.tappe[tp];
+  const t = giorno.tappe[tp], vecchia = $('.carta'), sch = $('.scheda');
+  if (vecchia.dataset.carta !== mappaDi(giorno, t)) {
+    /* carte di altezza diversa: la scheda resta ferma sotto il dito */
+    const y = sch.getBoundingClientRect().top; vecchia.outerHTML = cartaDi(giorno);
+    return scrollBy({ top: sch.getBoundingClientRect().top - y, behavior: 'instant' });
+  }
   document.querySelectorAll('.segno[data-punto]').forEach(b => {
     if (b.dataset.punto !== t.p) return b.removeAttribute('aria-current');
-    b.setAttribute('aria-current', 'true'); b.setAttribute('aria-label', nomeT(t));
-    b.querySelector('i').innerHTML = icona(segnoDi(t)); b.querySelector('b').textContent = nomeT(t);
+    const nm = nomeP(giorno, t); b.setAttribute('aria-current', 'true'); b.setAttribute('aria-label', nm);
+    b.querySelector('i').innerHTML = icona(segnoDi(t)); b.querySelector('b').textContent = nm;
   });
 }
 
@@ -114,16 +131,13 @@ const ALTO = 'style="padding-top:calc(env(safe-area-inset-top) + 26px)"';
 P.giorno = n => {
   const i = Math.max(0, GIORNI.findIndex(g => g.n === +n)), g = GIORNI[i], k = inCorso(g);
   if (giorno !== g) { giorno = g; tp = Math.max(0, k ?? 0) }
-  const visti = {}; g.tappe.forEach(t => { if (t.p && !visti[t.p]) visti[t.p] = { p: t.p, s: segnoDi(t), nome: nomeT(t) } });
-  const att = g.tappe[tp]; if (att.p) visti[att.p] = { p: att.p, s: segnoDi(att), nome: nomeT(att), ora: 1 };
-  const rotta = g.tappe.map(t => t.p).filter(Boolean).filter((p, j, a) => p !== a[j - 1]);
   const riga = (t, j) => {
     const L = t.luogo && LUOGHI[t.luogo], nm = nomeT(t), d = dove(t, L);
     return `<section class="tappa${k !== null && j < k ? ' passata' : ''}"><time>${ora(t.t)}</time><div><h3>${L ? `<a href="#luogo/${t.luogo}">${esc(nm)}</a>` : esc(nm)}</h3><p>${esc(t.txt)}</p>
     ${d || t.chiama || t.pren ? `<div class="link">${d ? `<a class="filo" href="${d[0]}" ${fuori}>${d[1]}</a>` : ''}${t.pren ? `<a class="filo" href="#biglietto/${t.pren}">Prenotazione</a>` : ''}${tastoChiama(t, 'filo')}</div>` : ''}</div></section>${t.foto ? `<div class="lastra">${figura(t.foto, nm)}</div>` : ''}`;
   };
   return `${striscia(g.n)}<div class="capo"><div class="su"><span>${g.g} ${g.n} ${mese(g)}</span>${bottoneTema()}</div><h1>${esc(g.titolo)}</h1>${k === null ? `<p class="frase">${esc(g.frase)}</p>` : ''}</div>
-  ${carta(g.mappa, Object.values(visti), rotta)}<section class="scheda" aria-live="polite">${scheda()}</section>
+  ${cartaDi(g)}<section class="scheda" aria-live="polite">${scheda()}</section>
   <figure class="p${ORIZ.includes(g.foto) ? ' oriz' : ''}">${foto(g.foto, g.titolo)}</figure>
   <h2 class="cap">Tutta la giornata</h2><div class="righe">${g.tappe.map(riga).join('')}</div>${domani(GIORNI[i + 1], 'Il giorno dopo')}`;
 };
@@ -292,7 +306,8 @@ document.addEventListener('click', e => {
   else if ('passo' in d) { vai(tp + +d.passo); const n = $(`[data-passo="${d.passo}"]`); if (n && !n.disabled) n.focus({ preventScroll: true }) }
   else if ('punto' in d) {
     /* un punto può valere per più tappe: ogni tocco passa alla successiva */
-    const T = giorno.tappe, qui = T.map((t, j) => t.p === d.punto ? j : -1).filter(j => j >= 0);
+    const T = giorno.tappe, n = mappaDi(giorno, T[tp]), qui = T.map((t, j) => t.p === d.punto && mappaDi(giorno, t) === n ? j : -1).filter(j => j >= 0);
+    if (!qui.length) return;
     vai(T[tp].p === d.punto ? qui.find(j => j > tp) ?? qui[0] : qui[0]);
   }
   else if ('chi' in d) { chi = +d.chi; mostra(false) }

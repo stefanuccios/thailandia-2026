@@ -552,12 +552,13 @@ const LUOGHI = {
 
 /* foto: p = pagina intera, d = a destra, s = a sinistra */
 const GIORNI = [
-  { n: 27, m: 'dic', g: 'Domenica', foto: 'volo', mappa: 'volo', titolo: 'Si parte', frase: 'Una notte in volo, e domani sera siete a Bangkok.', tz: 'Europe/Rome', tappe: [
+  { n: 27, m: 'dic', g: 'Domenica', foto: 'volo', mappa: 'volo', titolo: 'Si parte', frase: 'Due voli: stanotte fino a Delhi, domani da Delhi a Bangkok.', tz: 'Europe/Rome', oltre: ['bkk', 'Bangkok, domani', 28], tappe: [
     { t: '18:00', pren: 'ai138', p: 'mxp', s: 'aereo', nome: 'Malpensa, terminal 1', txt: 'Con voi: passaporto, biglietti stampati e la conferma del TDAC, che vi chiedono a Bangkok.', maps: 'Malpensa Airport Terminal 1' },
-    { t: '20:55', pren: 'ai138', p: 'del', s: 'aereo', nome: 'Air India 138 per Delhi', txt: 'Si arriva alle 10:25, ora indiana: quattro ore e mezza avanti.' } ] },
-  { n: 28, m: 'dic', g: 'Lunedì', foto: 'notte-bangkok', mappa: 'banglamphu', titolo: 'Bangkok', frase: 'Cambio a Delhi, e la sera il primo piatto di noodles.', tappe: [
-    { t: '12:20', pren: 'ai2332', s: 'aereo', nome: 'Da Delhi a Bangkok', txt: 'Air India 2332. A Delhi avete 1 ora e 55 per cambiare: andate subito al gate.' },
-    { t: '18:10', s: 'aereo', nome: 'Suvarnabhumi', txt: 'Dopo i passaporti prelevate un po’ di baht. Poi taxi dalla fila ufficiale al piano 1, oppure Grab.', maps: 'Suvarnabhumi Airport' },
+    { t: '20:55', pren: 'ai138', da: 'mxp', p: 'del', s: 'aereo', nome: 'Air India 138 per Delhi', txt: 'Una notte in volo. Si arriva domani alle 10:25, ora indiana: quattro ore e mezza avanti. Alle 12:20 c’è il secondo volo, per Bangkok.' } ] },
+  { n: 28, m: 'dic', g: 'Lunedì', foto: 'notte-bangkok', mappa: 'banglamphu', titolo: 'Bangkok', frase: 'Si cambia aereo a Delhi, e la sera il primo piatto di noodles a Bangkok.', tappe: [
+    { t: '10:25', bk: '11:55', mappa: 'volo', p: 'del', s: 'aereo', nome: 'Delhi, si cambia aereo', txt: 'Ora indiana. Avete 1 ora e 55, sempre al terminal 3: seguite “International transfers”, passate il controllo di sicurezza e andate al gate.' },
+    { t: '12:20', bk: '13:50', pren: 'ai2332', mappa: 'volo', da: 'del', p: 'bkk', s: 'aereo', nome: 'Air India 2332 per Bangkok', txt: 'Ora indiana. Quattro ore e 20 di volo, si atterra alle 18:10. A Bangkok è un’ora e mezza più tardi.' },
+    { t: '18:10', mappa: 'volo', p: 'bkk', s: 'aereo', nome: 'Bangkok, Suvarnabhumi', txt: 'Dopo i passaporti prelevate un po’ di baht. Poi taxi dalla fila ufficiale al piano 1, oppure Grab.', maps: 'Suvarnabhumi Airport' },
     { t: '20:00', pren: 'siri', p: 'siri2', s: 'letto', nome: 'Siri Oriental', txt: 'L’hotel, a Banglamphu. Quattro notti con colazione.', maps: 'Siri Oriental Bangkok 120 Bunsiri Road', come: 'driving', foto: ['khaosan-2', 'd', 'Khao San è a otto minuti a piedi.'] },
     { t: '21:00', p: 'rambuttri', s: 'cibo', nome: 'Cena sotto casa', txt: 'Soi Rambuttri e Phra Athit: banchi di noodles e bar sotto gli alberi. Poi a letto, domani si comincia presto.', maps: 'Soi Rambuttri Bangkok', come: 'walking' } ] },
   { n: 29, m: 'dic', g: 'Martedì', foto: 'arun-notte', mappa: 'templi', titolo: 'I templi', frase: 'Tre templi sul fiume, un massaggio, e la sera si mangia in piedi a Chinatown.', tappe: [
@@ -568,50 +569,61 @@ const GIORNI = [
     { t: '16:15', p: 'thatien', s: 'barca', nome: 'Il traghetto', txt: 'Dal molo di Tha Tien, 5 baht. Attraversa in tre minuti.', maps: 'Tha Tien Pier', come: 'walking' },
     { t: '16:30', p: 'arun', luogo: 'arun', txt: 'La torre di piatti rotti. Alle 17:30 si torna sull’altra riva.' },
     { t: '18:00', p: 'thatien', s: 'mare', nome: 'Il tramonto, da questa parte', txt: 'Il sole scende dietro il Wat Arun: la vista è da Tha Tien, sul lungofiume o da un bar sui tetti.', maps: 'Tha Tien Bangkok riverside', come: 'walking', foto: ['arun', 'p', ''] },
-    { t: '19:00', p: 'mangkon', luogo: 'yaowarat', txt: 'Due fermate di metropolitana, da Sanam Chai a Wat Mangkon. Si mangia un piatto per banco.', foto: ['cuoco', 'd', 'Fiamma viva, un piatto ogni due minuti.'] } ] },
-  { n: 30, m: 'dic', g: 'Mercoledì', foto: 'erawan', mappa: 'erawan', titolo: 'Erawan', frase: 'Sveglia presto, bagno nelle cascate, e la sera i pugni.', tappe: [
-    { t: '06:00', s: 'auto', nome: 'Si parte con l’autista', txt: 'Tre ore di strada: si dorme in macchina. Costume sotto i vestiti e scarpe che si possono bagnare.', chiama: ['Chiama il parco', '+6634574222'] },
+    { t: '19:00', p: 'mangkon', luogo: 'yaowarat', txt: 'Due fermate di metropolitana, da Sanam Chai a Wat Mangkon. Si mangia un piatto per banco. Per tornare, taxi o Grab: un quarto d’ora.', foto: ['cuoco', 'd', 'Fiamma viva, un piatto ogni due minuti.'] } ] },
+  { n: 30, m: 'dic', g: 'Mercoledì', foto: 'erawan', mappa: 'erawan', titolo: 'Erawan', frase: 'Sveglia presto, bagno nelle cascate, e la sera i pugni.', vista: { paese: [190, 210] }, tappe: [
+    { t: '06:00', mappa: 'paese', da: 'siri2', p: 'erawan', s: 'auto', nome: 'Si parte con l’autista', txt: 'Tre ore di strada: si dorme in macchina. Costume sotto i vestiti e scarpe che si possono bagnare.', chiama: ['Chiama il parco', '+6634574222'] },
     { t: '09:00', p: 'erawan', luogo: 'erawan', txt: 'Subito in alto, poi si scende di piscina in piscina.' },
     { t: '13:30', s: 'cibo', nome: 'Pranzo e rientro', txt: 'Ai banchi fuori dal parco, poi tre ore per tornare.' },
-    { t: '19:00', luogo: 'muay', txt: 'Il mercoledì è la serata tradizionale. Si comincia verso le 18, i più forti sono a metà.', foto: ['muay', 'p', ''] } ] },
+    { t: '17:00', mappa: 'banglamphu', p: 'siri2', s: 'letto', nome: 'In hotel', txt: 'Doccia, un’ora sdraiati, e qualcosa da mangiare prima di uscire.' },
+    { t: '19:00', mappa: 'banglamphu', luogo: 'muay', txt: 'Dieci minuti di taxi dall’hotel. Il mercoledì è la serata tradizionale. Si comincia verso le 18, i più forti sono a metà.', foto: ['muay', 'p', ''] } ] },
   { n: 31, m: 'dic', g: 'Giovedì', foto: 'khaosan', mappa: 'banglamphu', titolo: 'Capodanno', frase: 'Un giorno lento, perché la notte sarà lunga.', tappe: [
     { t: '10:00', p: 'thachang', luogo: 'thonburi', txt: 'Barca a coda lunga tra le case sull’acqua.', foto: ['canale', 'd', 'Il motore è quello di un camion.'] },
     { t: '15:00', p: 'siri2', s: 'letto', nome: 'Massaggio e niente altro', txt: 'Vicino all’hotel ce n’è uno ogni cinquanta metri.', cerca: 'thai massage near Bunsiri Road Bangkok' },
     { t: '19:30', s: 'cibo', nome: 'La cena importante', txt: 'In un posto da cui si torni a piedi: dopo le 22 non si trova un taxi.' },
     { t: '22:30', p: 'khaosan', luogo: 'khaosan', txt: 'Mezzanotte in mezzo alla strada, o sul fiume al parco Santichaiprakan: il comune ha in programma i fuochi.' } ] },
-  { n: 1, m: 'gen', g: 'Venerdì', foto: 'radici', mappa: 'ayutthaya', titolo: 'Ayutthaya', frase: 'Le rovine nel pomeriggio, e il treno di notte verso le montagne.', tappe: [
-    { t: '11:30', pren: 'siri', s: 'auto', nome: 'Si lascia l’hotel', txt: 'Con gli zaini. Treno o auto, circa un’ora e mezza.', maps: 'Ayutthaya Railway Station' },
-    { t: '13:30', s: 'cibo', nome: 'Boat noodles da Pa Lek', txt: 'La zuppa scura che si vendeva dalle barche, in ciotole piccole: tre o quattro a testa. Davanti al Wat Mahathat, chiude alle 17.', maps: 'ก๋วยเตี๋ยวเรือป้าเล็ก อยุธยา', come: 'driving' },
-    { t: '14:30', p: 'mahathat', luogo: 'ayutthaya', txt: 'Zaini in stazione, tuk-tuk per il pomeriggio, tramonto al Wat Chaiwatthanaram.', foto: ['ayutthaya-2', 'd', 'Wat Yai Chai Mongkhon.'] },
+  { n: 1, m: 'gen', g: 'Venerdì', foto: 'radici', mappa: 'ayutthaya', titolo: 'Ayutthaya', frase: 'Le rovine nel pomeriggio, e il treno di notte verso le montagne.', vista: { paese: [50, 320] }, tappe: [
+    { t: '11:30', pren: 'siri', s: 'auto', nome: 'Si lascia l’hotel', txt: 'Con gli zaini. Treno o auto fino alla stazione di Ayutthaya, circa un’ora e mezza.', maps: 'Ayutthaya Railway Station' },
+    { t: '13:00', p: 'staz-ayu', s: 'treno', nome: 'Stazione di Ayutthaya', txt: 'Si lasciano gli zaini qui: stasera si riparte da questa stazione. Chiedete del deposito; se è chiuso, li porta il tuk-tuk.', maps: 'Ayutthaya Railway Station' },
+    { t: '13:30', p: 'mahathat', s: 'cibo', nome: 'Pranzo da Pa Lek', txt: 'Boat noodles, la zuppa scura che si vendeva dalle barche, in ciotole piccole: tre o quattro a testa. Davanti al Wat Mahathat, chiude alle 17.', maps: 'ก๋วยเตี๋ยวเรือป้าเล็ก อยุธยา', come: 'driving' },
+    { t: '14:30', p: 'mahathat', luogo: 'ayutthaya', txt: 'Si comincia dal Wat Mahathat. Un tuk-tuk per tutto il pomeriggio, 600-1.000 baht.', foto: ['ayutthaya-2', 'd', 'Wat Yai Chai Mongkhon.'] },
+    { t: '17:15', p: 'chaiwat', s: 'tempio', nome: 'Tramonto al Wat Chaiwatthanaram', txt: 'L’ultimo tempio, sul fiume. Il sole scende verso le 18, e alle 18:30 chiude.', maps: 'Wat Chaiwatthanaram', come: 'driving' },
     { t: '19:00', s: 'cibo', nome: 'Cena sul fiume', txt: 'Gamberi di fiume alla griglia, a peso. Sul treno si mangia poco e male: partite con la pancia piena e una bottiglia d’acqua.', cerca: 'riverside restaurant open now Ayutthaya' },
-    { t: '20:40', pren: 'treno', p: 'staz-ayu', luogo: 'treno', txt: 'In stazione con mezz’ora di anticipo. Carrozza 10, cuccette 5, 6 e 7.', foto: ['treno', 'p', ''] } ] },
+    { t: '20:40', pren: 'treno', p: 'staz-ayu', s: 'treno', nome: 'Di nuovo in stazione', txt: 'Mezz’ora di anticipo: si riprendono gli zaini e si chiede il binario. Il treno si ferma poco.', maps: 'Ayutthaya Railway Station', come: 'driving' },
+    { t: '21:09', pren: 'treno', mappa: 'paese', da: 'staz-ayu', p: 'chediluang', luogo: 'treno', txt: 'Carrozza 10, cuccette 5, 6 e 7. Si arriva a Chiang Mai domani alle 8:45.', foto: ['treno', 'p', ''] } ] },
   { n: 2, m: 'gen', g: 'Sabato', foto: 'chiangmai-2', mappa: 'chiangmai', titolo: 'Chiang Mai', frase: 'Ci si sveglia in montagna. Templi di legno e oro, e il mercato del sabato.', tappe: [
-    { t: '08:45', pren: 'chedi', p: 'staz-cnx', s: 'treno', nome: 'Arrivo in stazione', txt: 'Zaini da Chedi Home, accanto alla città vecchia. La camera è pronta dalle 13.', maps: 'Chedi Home Chiang Mai', come: 'driving' },
+    { t: '08:45', pren: 'chedi', p: 'staz-cnx', s: 'treno', nome: 'Arrivo a Chiang Mai', txt: 'Dalla stazione a Chedi Home, accanto alla città vecchia: si lasciano gli zaini e si esce.', maps: 'Chedi Home Chiang Mai', come: 'driving' },
     { t: '10:30', p: 'phrasingh', luogo: 'chiangmai', txt: 'Wat Phra Singh e Wat Chedi Luang, a piedi.', foto: ['luang', 's', 'Wat Chedi Luang, senza la cima dal Cinquecento.'] },
     { t: '12:30', s: 'cibo', nome: 'Khao soi da Khun Yai', txt: 'Il piatto del Nord, sotto gli alberi di un cortile. Chiude alle 14 e finisce prima, e domani è chiuso.', maps: 'Khao Soi Khun Yai Chiang Mai', come: 'walking' },
+    { t: '14:00', pren: 'chedi', s: 'letto', nome: 'In camera', txt: 'È pronta dalle 13. Doccia e piscina: il mercato comincia verso sera.', maps: 'Chedi Home Chiang Mai', come: 'walking' },
     { t: '18:00', p: 'wualai', s: 'cibo', nome: 'Mercato di Wualai', txt: 'La via degli argentieri, chiusa alle auto ogni sabato.', maps: 'Wualai Walking Street', come: 'walking', foto: ['lanterne', 'p', ''] } ] },
   { n: 3, m: 'gen', g: 'Domenica', foto: 'suthep', mappa: 'suthep', titolo: 'Doi Suthep', frase: 'Si sale nel bosco come i monaci, fino al tempio d’oro.', tappe: [
     { t: '07:30', p: 'suthep', luogo: 'suthep', txt: 'Auto fino all’inizio del sentiero, poi circa due ore e mezza di salita con la sosta al Wat Pha Lat.', foto: ['suthep-2', 'd', 'In cima, dopo 306 gradini.'] },
-    { t: '13:00', s: 'letto', nome: 'Pomeriggio libero', txt: 'Piscina da Chedi Home, un caffè, un massaggio.' },
+    { t: '11:30', p: 'suthep', s: 'auto', nome: 'Si scende', txt: 'In songthaew, il pick-up rosso con le panche: 60-80 baht a testa fino alla città vecchia. Si pranza lì.' },
+    { t: '14:00', s: 'letto', nome: 'Pomeriggio libero', txt: 'Piscina da Chedi Home, un caffè, un massaggio.' },
     { t: '18:00', s: 'cibo', nome: 'Mercato della domenica', txt: 'Tutta la via centrale della città vecchia. Si mangia nei cortili dei templi.', maps: 'Sunday Walking Street Chiang Mai', come: 'walking' } ] },
   { n: 4, m: 'gen', g: 'Lunedì', foto: 'karen', mappa: 'inthanon', titolo: 'Tra i karen', frase: 'Cascate, bosco, caffè, e una notte in una casa di legno.', tappe: [
     { t: '08:00', pren: 'motho', s: 'auto', nome: 'L’auto di Motho', txt: 'Vi viene a prendere da Chedi Home. Circa due ore, gli zaini vengono con voi.' },
     { t: '11:00', p: 'phadok', luogo: 'karen', txt: 'Il sentiero di Pha Dok Siew con la guida, poi il villaggio e il caffè.' },
     { t: '18:30', pren: 'motho', p: 'maeklang', s: 'cibo', nome: 'Cena da Motho', txt: 'La cucina chiude alle 20, e domani ci si alza prima dell’alba.' } ] },
   { n: 5, m: 'gen', g: 'Martedì', foto: 'inthanon', mappa: 'inthanon', titolo: 'Sopra le nuvole', frase: 'L’alba sulla montagna più alta, e a pranzo la zuppa migliore del Nord.', tappe: [
+    { t: '04:45', pren: 'motho', p: 'maeklang', s: 'auto', nome: 'Si parte col buio', txt: 'In auto con Motho, zaini compresi: stanotte si dorme a Chiang Mai. Fissate l’ora con lui la sera prima.' },
     { t: '05:15', p: 'kewmaepan', luogo: 'inthanon', txt: 'Si arriva col buio per stare davanti in fila. L’alba dal belvedere sulla strada, poi il sentiero, che apre alle 6.' },
     { t: '09:00', p: 'pagode', s: 'tempio', nome: 'La vetta e le pagode', txt: '2.565 metri. Il cartello è nel bosco, la vista è dalle pagode.', maps: 'Royal Pagodas Doi Inthanon', foto: ['pagode', 'p', ''] },
-    { t: '13:00', s: 'cibo', nome: 'Khao soi, secondo giro', txt: 'Da Lamduan Fa Ham, che lo fa dal 1943. Chiedete a Motho di lasciarvi lì: chiude verso le 16.', maps: 'Khao Soi Lamduan Fa Ham', come: 'driving', foto: ['khaosoi', 'p', ''] },
+    { t: '11:00', p: 'pagode', s: 'auto', nome: 'Si torna a Chiang Mai', txt: 'Due ore d’auto con Motho. Chiedetegli di fermarsi da Lamduan Fa Ham, per pranzo.' },
+    { t: '13:00', s: 'cibo', nome: 'Khao soi, secondo giro', txt: 'Da Lamduan Fa Ham, che lo fa dal 1943. Chiude verso le 16.', maps: 'Khao Soi Lamduan Fa Ham', come: 'driving', foto: ['khaosoi', 'p', ''] },
     { t: '14:30', pren: 'triple', s: 'letto', nome: 'Triple Palms House', txt: 'A due minuti da Chedi Home. Domani si parte alle 6.', maps: 'Triple Palms House Chiang Mai', come: 'driving' },
     { t: '18:30', s: 'cibo', nome: 'Porta nord', txt: 'Banchi di Chang Phuak, con lo stinco della signora col cappello da cowboy. A letto presto.', maps: 'ข้าวขาหมูช้างเผือก', come: 'walking' } ] },
-  { n: 6, m: 'gen', g: 'Mercoledì', foto: 'sok', mappa: 'lago', titolo: 'Il lago', frase: 'Un volo, un’ora d’auto e una barca. Poi silenzio.', tappe: [
-    { t: '06:00', pren: 'airasia', s: 'aereo', nome: 'Aeroporto di Chiang Mai', txt: 'Thai AirAsia FD5420, parte alle 8:10. Valigia da 15 kg a testa.', maps: 'Chiang Mai International Airport', come: 'driving' },
-    { t: '10:00', s: 'aereo', nome: 'Surat Thani', txt: 'Valigie, bancomat (7.335 baht di saldo e 900 per il parco) e subito in auto. Partenza entro le 10:45.' },
-    { t: '11:30', pren: 'keereetara', s: 'letto', nome: 'Keeree @Chiewlarn', txt: 'L’hotel a terra dove vi aspettano. Saldo e tassa del parco si pagano qui.', maps: 'https://maps.app.goo.gl/umBDPJ8QB7UVHYqu5' },
+  { n: 6, m: 'gen', g: 'Mercoledì', foto: 'sok', mappa: 'lago', titolo: 'Il lago', frase: 'Un volo, un’ora d’auto e una barca. Poi silenzio.', vista: { paese: [68, 524] }, tappe: [
+    { t: '06:00', pren: 'airasia', mappa: 'paese', p: 'cnx', s: 'aereo', nome: 'Aeroporto di Chiang Mai', txt: 'Terminal 2. Valigia da 15 kg a testa.', maps: 'Chiang Mai International Airport', come: 'driving' },
+    { t: '08:10', pren: 'airasia', mappa: 'paese', da: 'cnx', p: 'urt', s: 'aereo', nome: 'Volo per Surat Thani', txt: 'Thai AirAsia FD5420, si atterra alle 10.' },
+    { t: '10:00', mappa: 'paese', p: 'urt', s: 'aereo', nome: 'Surat Thani', txt: 'Si ritirano le valigie, poi bancomat: 7.335 baht di saldo e 900 per il parco.' },
+    { t: '10:45', mappa: 'paese', da: 'urt', p: 'diga', s: 'auto', nome: 'Auto per il lago', txt: 'Circa un’ora, fino a Keeree @Chiewlarn. Non si parte dopo le 10:45: la barca è alle 12.' },
+    { t: '11:45', pren: 'keereetara', p: 'diga', s: 'letto', nome: 'Keeree @Chiewlarn', txt: 'L’hotel a terra dove vi aspettano, entro le 12. Saldo e tassa del parco si pagano qui.', maps: 'https://maps.app.goo.gl/umBDPJ8QB7UVHYqu5' },
     { t: '12:00', pren: 'keereetara', p: 'diga', luogo: 'sok', txt: 'Barca per Keereetara, pranzo, le rocce di Guilin, tramonto e cena sull’acqua.', foto: ['sok-case', 'p', ''] } ] },
-  { n: 7, m: 'gen', g: 'Giovedì', foto: 'sok-nebbia', mappa: 'lanta', titolo: 'Verso il mare', frase: 'Nebbia e gibboni all’alba, tramonto a Koh Lanta.', tappe: [
-    { t: '06:30', s: 'barca', nome: 'In barca nella nebbia', txt: 'Poi la colazione, e il check-out alle 9.' },
-    { t: '10:00', s: 'auto', nome: 'Auto per Koh Lanta', txt: 'Circa quattro ore e mezza, traghetto compreso.', maps: 'Nature Beach Resort Koh Lanta', come: 'driving' },
+  { n: 7, m: 'gen', g: 'Giovedì', foto: 'sok-nebbia', mappa: 'lanta', titolo: 'Verso il mare', frase: 'Nebbia e gibboni all’alba, tramonto a Koh Lanta.', vista: { paese: [430, 222] }, tappe: [
+    { t: '06:30', mappa: 'lago', p: 'diga', s: 'barca', nome: 'In barca nella nebbia', txt: 'Il giro dell’alba, poi la colazione.' },
+    { t: '09:00', pren: 'keereetara', mappa: 'lago', p: 'diga', s: 'barca', nome: 'Si torna a terra', txt: 'Check-out e barca, un’ora circa. A terra si sale in auto.' },
+    { t: '10:00', mappa: 'paese', da: 'diga', p: 'nature', s: 'auto', nome: 'Auto per Koh Lanta', txt: 'Circa quattro ore e mezza, traghetto compreso.', maps: 'Nature Beach Resort Koh Lanta', come: 'driving' },
     { t: '15:00', pren: 'nature', p: 'nature', luogo: 'lanta', txt: 'La camera è vista giardino, la spiaggia di Klong Nin è davanti alla reception. Prenotate subito la gita a Koh Rok del 9.', foto: ['tramonto', 'p', ''] } ] },
   { n: 8, m: 'gen', g: 'Venerdì', foto: 'palma', mappa: 'lanta', titolo: 'Niente', frase: 'Il giorno di riposo che vi siete guadagnati.', tappe: [
     { t: '10:00', p: 'nature', s: 'mare', nome: 'Spiaggia', txt: 'Klong Nin, davanti all’hotel. L’acqua è alta verso le 11:30, il momento del bagno.' },
@@ -623,14 +635,17 @@ const GIORNI = [
   { n: 10, m: 'gen', g: 'Domenica', foto: 'barca', mappa: 'isole', titolo: 'La grotta', frase: 'Koh Mook, oppure ancora spiaggia. Si decide la sera prima.', tappe: [
     { t: '08:30', p: 'grotta', luogo: 'mook', txt: 'L’alta marea è alle 12:20 e chiude l’ingresso: va bene solo una barca che entri nella grotta entro le 10 circa.' },
     { t: '16:30', pren: 'vietjet', s: 'aereo', nome: 'Check-in VietJet', txt: 'Si apre ora quello online per il volo di domani: scegliete i posti vicini.' } ] },
-  { n: 11, m: 'gen', g: 'Lunedì', foto: 'riva', mappa: 'krabi', titolo: 'Ultimo bagno', frase: 'Mare fino a mezzogiorno, la sera in aeroporto.', tappe: [
-    { t: '12:00', p: 'nature', s: 'auto', nome: 'Auto per Krabi', txt: 'Due ore e mezza o tre, col traghetto.', maps: 'Krabi International Airport', come: 'driving' },
-    { t: '16:30', pren: 'vietjet', p: 'krabi', s: 'aereo', nome: 'VietJet 343 per Bangkok', txt: 'Si atterra alle 17:55 a Suvarnabhumi.' },
-    { t: '19:00', s: 'letto', nome: 'Hotel dell’aeroporto', txt: 'A letto presto: sveglia alle 3:30.', maps: 'Suvarnabhumi Airport' } ] },
+  { n: 11, m: 'gen', g: 'Lunedì', foto: 'riva', mappa: 'krabi', titolo: 'Ultimo bagno', frase: 'Mare la mattina, la sera già a Bangkok.', vista: { paese: [290, 340], krabi: [10, 474] }, tappe: [
+    { t: '08:30', p: 'nature', s: 'mare', nome: 'L’ultimo bagno', txt: 'Klong Nin, prima di chiudere gli zaini.' },
+    { t: '11:00', pren: 'nature', p: 'nature', s: 'letto', nome: 'Check-out', txt: 'La camera va liberata entro le 11:30. Gli zaini restano alla reception fino all’auto.' },
+    { t: '12:00', da: 'nature', p: 'krabi', s: 'auto', nome: 'Auto per Krabi', txt: 'Due ore e mezza o tre, col traghetto.', maps: 'Krabi International Airport', come: 'driving' },
+    { t: '14:45', p: 'krabi', s: 'aereo', nome: 'Aeroporto di Krabi', txt: 'Il check-in l’avete fatto ieri: si consegnano le valigie e si mangia qualcosa.', maps: 'Krabi International Airport' },
+    { t: '16:30', pren: 'vietjet', mappa: 'paese', da: 'krabi', p: 'bkk', s: 'aereo', nome: 'VietJet 343 per Bangkok', txt: 'Si atterra alle 17:55 a Suvarnabhumi.' },
+    { t: '19:00', mappa: 'paese', p: 'bkk', s: 'letto', nome: 'Hotel dell’aeroporto', txt: 'A letto presto: sveglia alle 3:30.', maps: 'Suvarnabhumi Airport' } ] },
   { n: 12, m: 'gen', g: 'Martedì', foto: 'ritorno', mappa: 'volo', titolo: 'A casa', frase: 'Diciassette giorni dopo.', tappe: [
     { t: '04:00', pren: 'ai2333', p: 'bkk', s: 'aereo', nome: 'Check-in', txt: 'A piedi dall’hotel.' },
-    { t: '06:50', pren: 'ai2333', p: 'del', s: 'aereo', nome: 'Air India 2333 per Delhi', txt: 'Arrivo alle 10:05.' },
-    { t: '13:25', pren: 'ai137', p: 'mxp', s: 'aereo', nome: 'Air India 137 per Malpensa', txt: 'Ora indiana. A casa alle 19:25.' } ] }
+    { t: '06:50', pren: 'ai2333', da: 'bkk', p: 'del', s: 'aereo', nome: 'Air India 2333 per Delhi', txt: 'Si arriva alle 10:05, ora indiana. Poi 3 ore e 20 per cambiare, sempre al terminal 3.' },
+    { t: '13:25', bk: '14:55', pren: 'ai137', da: 'del', p: 'mxp', s: 'aereo', nome: 'Air India 137 per Malpensa', txt: 'Ora indiana. Si atterra alle 19:25, al terminal 1.' } ] }
 ];
 
 const BIGLIETTI = [

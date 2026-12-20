@@ -130,7 +130,7 @@ p{text-wrap:pretty}
 .passi{display:grid;grid-template-columns:58px 1fr 58px;border-top:1px solid var(--ink);background:var(--foglio)}
 .passi>*{min-height:58px;display:grid;place-items:center}
 .passi>:first-child{border-right:1px solid var(--ink)}.passi>:last-child{border-left:1px solid var(--ink)}
-.passi button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.passi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .passi button:disabled{background:var(--carta);color:color-mix(in oklab,var(--ink2) 45%,var(--carta));cursor:default}
 .scheda>.tasti{padding:12px;border-top:1px solid var(--ink)}
 
