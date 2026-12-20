@@ -296,6 +296,8 @@ document.addEventListener('click', e => {
     vai(T[tp].p === d.punto ? qui.find(j => j > tp) ?? qui[0] : qui[0]);
   }
   else if ('chi' in d) { chi = +d.chi; mostra(false) }
+  else if ('installa' in d) { inst.hidden = true; invito?.prompt(); invito = null }
+  else if ('noinstalla' in d) { inst.hidden = true; mem.set('noinstalla', '1') }
   else if ('dq' in d) { dq = +d.dq; mostra(false) }
 });
 document.addEventListener('change', e => {
@@ -317,6 +319,17 @@ addEventListener('hashchange', () => mostra());
 document.fonts.ready.then(() => pag.querySelectorAll('h1,h2,h3').forEach(stringi));
 mostra(false); /* la prima volta subito, senza transizione */
 apri().then(si => si && mostra(false));
+/* invito a installare: Android lo fa con un tocco, su iPhone si puo' solo spiegare come */
+const inst = $('#installa'), daApp = matchMedia('(display-mode:standalone)').matches || navigator.standalone, iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
+let invito = null;
+const invita = () => {
+  if (daApp || mem.get('noinstalla')) return;
+  inst.innerHTML = `<div><b>Mettetela sul telefono</b><p>${iphone ? 'Toccate Condividi, poi “Aggiungi alla schermata Home”. Si apre come un’app, anche senza rete.' : 'Si apre come un’app, anche senza rete.'}</p></div><div class="tasti">${iphone ? '' : '<button class="tasto sen" data-installa>Installa</button>'}<button class="tasto" data-noinstalla>${iphone ? 'Ho capito' : 'Non ora'}</button></div>`;
+  inst.hidden = false;
+};
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); invito = e; invita() });
+addEventListener('appinstalled', () => { inst.hidden = true });
+if (iphone) invita();
 /* aggiornamenti: si cercano ogni volta che si riapre l'app, e la pagina si ricarica da sola */
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const gia = navigator.serviceWorker.controller; let fatto = false;
