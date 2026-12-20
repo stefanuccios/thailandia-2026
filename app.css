@@ -1,0 +1,269 @@
+/* Hallmark · Furrow, riletto come samut thai · modern-minimal · app */
+@font-face{font-family:Bai;src:url(font/bai-400-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Bai;src:url(font/bai-500-latin.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Bai;src:url(font/bai-600-latin.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Bai;src:url(font/bai-400-thai.woff2) format("woff2");font-weight:400;unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Bai;src:url(font/bai-600-thai.woff2) format("woff2");font-weight:600;unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Samut;src:url(font/srisakdi-700-thai.woff2) format("woff2");font-weight:700;unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Cifre;src:url(font/mono-500-latin.woff2) format("woff2");font-weight:500;font-display:swap}
+
+/* Samut thai: il libro a fisarmonica dei manoscritti siamesi.
+   Chiaro = carta di khoi con inchiostro nero. Scuro = carta nera con inchiostro giallo. */
+:root{
+  --carta:oklch(95.8% .012 88);--foglio:oklch(99.3% .005 88);--ombra:oklch(91% .018 86);
+  --ink:oklch(19% .01 60);--ink2:oklch(40% .015 65);--riga:oklch(84% .018 85);--griglia:oklch(92.5% .012 86);
+  --sen:oklch(71% .185 45);--sen-ink:oklch(19% .01 60);--sen-tenue:oklch(90% .06 60);
+  --testa:oklch(19% .01 60);--testa-ink:oklch(90% .1 92);
+  --curva:oklch(72% .065 62);--curva5:oklch(56% .095 55);--acqua:oklch(90.5% .022 232);--onda:oklch(64% .055 235);--costa:oklch(34% .04 245);
+  --terra:oklch(97.6% .009 88);--mare:oklch(93.2% .016 225);--strada:oklch(80% .022 82);--strada2:oklch(64% .035 78);--parco:oklch(90% .045 135);--tempio:oklch(76% .13 55);
+  --alza:0 1px 2px oklch(19% .01 60/.1),0 22px 38px -22px oklch(19% .01 60/.45);
+  --nero:oklch(16.5% .008 75);--giallo:oklch(89% .103 92);--nero-riga:oklch(35% .025 85);--luce:oklch(100% 0 0/.33);--piega1:oklch(19% .01 60/.07);--piega2:oklch(100% 0 0/.16);
+  --testo:Bai,"Segoe UI",sans-serif;--cifre:Cifre,Consolas,monospace;--copista:Samut,Bai,serif;
+  --m:20px;--menu:62px;--r:6px;color-scheme:light}
+:root[data-tema=scuro]{
+  --carta:oklch(16.5% .008 75);--foglio:oklch(21.5% .011 78);--ombra:oklch(12.5% .007 75);
+  --ink:oklch(91% .07 93);--ink2:oklch(77% .055 90);--riga:oklch(35% .025 85);--griglia:oklch(25.5% .014 82);
+  --sen:oklch(74% .165 52);--sen-tenue:oklch(36% .07 50);
+  --testa:oklch(88% .105 92);--testa-ink:oklch(17% .01 75);
+  --curva:oklch(45% .06 85);--curva5:oklch(66% .1 88);--acqua:oklch(23% .032 235);--onda:oklch(50% .06 230);--costa:oklch(86% .09 92);
+  --terra:oklch(18.5% .01 78);--mare:oklch(14.5% .016 235);--strada:oklch(34% .025 85);--strada2:oklch(52% .05 88);--parco:oklch(25% .035 140);--tempio:oklch(62% .12 60);
+  --piega1:oklch(0% 0 0/.22);--piega2:oklch(100% 0 0/.035);
+  --alza:inset 0 0 0 1px var(--riga);color-scheme:dark}
+
+*{box-sizing:border-box;margin:0}
+html{background:var(--carta);-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--carta);color:var(--ink);font:400 17px/1.52 var(--testo);-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding-bottom:calc(var(--menu) + env(safe-area-inset-bottom) + 28px);outline:0;min-height:100vh}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+p{text-wrap:pretty}
+.cifra,time{font-family:var(--cifre);font-weight:500;font-variant-numeric:tabular-nums}
+.samut{font-family:var(--copista);font-weight:700;letter-spacing:0}
+[lang=th]{letter-spacing:0}
+
+/* tasti */
+.tasti{display:flex;gap:8px;flex-wrap:wrap}
+.tasto{flex:1 1 auto;min-height:50px;padding:8px 16px;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;font-weight:500;text-decoration:none;border-radius:var(--r);border:1px solid var(--riga);background:var(--foglio);color:var(--ink);box-shadow:inset 0 1px 0 var(--luce),0 1px 1px var(--riga)}
+:root[data-tema=scuro] .tasto{box-shadow:none}
+.tasto.sen{background:var(--sen);color:var(--sen-ink);border-color:color-mix(in oklab,var(--sen) 78%,var(--sen-ink));box-shadow:inset 0 1px 0 var(--luce),inset 0 -2px 0 var(--piega1);font-weight:600}
+.tasto:active{transform:translateY(1px)}
+.filo{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+
+/* menu */
+#menu{position:fixed;inset:auto 0 0;z-index:6;max-width:560px;margin:0 auto;display:flex;gap:4px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:var(--foglio);border-top:1px solid var(--ink)}
+#menu a{flex:1;min-height:48px;display:grid;place-items:center;text-decoration:none;font-weight:500;border-radius:var(--r)}
+#menu a[aria-current]{background:var(--sen);color:var(--sen-ink);font-weight:600}
+
+/* i giorni: le pagine piegate del libro */
+.pieghe{display:flex;overflow-x:auto;scrollbar-width:none;padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--ink);background:var(--foglio)}
+.pieghe::-webkit-scrollbar{display:none}
+.pieghe a{flex:none;width:50px;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font-size:21px;font-weight:600;line-height:1;letter-spacing:-.02em;background:linear-gradient(90deg,var(--foglio) 35%,var(--ombra))}
+.pieghe a:nth-child(even){background:linear-gradient(90deg,var(--ombra),var(--foglio) 65%)}
+.pieghe .samut{font-size:17px;line-height:1.25;color:var(--ink2);margin-top:2px}
+.pieghe a[aria-current]{background:var(--testa);color:var(--testa-ink)}
+.pieghe a[aria-current] .samut{color:inherit}
+.pieghe a:focus-visible{outline-offset:-4px}
+
+/* testata del giorno */
+.capo{padding:20px var(--m) 20px}
+.capo .su{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.capo .su button{min-height:44px;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.capo h1{font-size:clamp(50px,16.5vw,76px);line-height:.96;letter-spacing:-.045em;margin-top:2px}
+.capo .frase{margin-top:12px;font-size:19px;line-height:1.4;color:var(--ink2)}
+
+/* la mappa */
+.carta{position:relative;overflow:hidden;background:var(--terra);border-block:1px solid var(--ink)}
+.carta.mare{background:var(--mare)}
+.carta svg.terreno{display:block;width:100%;height:auto}
+.terreno path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.terreno .c{stroke:var(--curva);stroke-width:.55}.terreno .C{stroke:var(--curva5);stroke-width:.95}
+.terreno .s{fill:var(--terra)}.terreno .w{fill:var(--acqua)}.terreno .v{fill:var(--parco)}
+.terreno .o{stroke:var(--onda);stroke-width:.5}.terreno .k{stroke:var(--costa);stroke-width:.85}.terreno .a{stroke:var(--onda);stroke-width:.9}
+.terreno .r{stroke:var(--strada);stroke-width:.65}.terreno .R{stroke:var(--strada2);stroke-width:1.25}
+.terreno .t{fill:url(#tratto);stroke:var(--costa);stroke-width:.7}.terreno #tratto path{stroke:var(--tempio);stroke-width:1.5}
+.terreno .f{stroke:var(--costa);stroke-width:2.3}.terreno .f2{stroke:var(--terra);stroke-width:1.1;stroke-dasharray:5 5;stroke-linecap:butt}
+.terreno .confine{stroke:var(--sen);stroke-width:1.5}
+.terreno .q{font:500 7.5px Cifre,monospace;fill:var(--curva5);text-anchor:middle;paint-order:stroke;stroke:var(--terra);stroke-width:3px}
+.terreno .rotta{stroke:var(--ink);stroke-width:1.7;stroke-dasharray:5 4.5}
+.terreno .alone{stroke:var(--terra);stroke-width:5;opacity:.85}
+.terreno .n{font:500 10.5px Bai,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--terra);stroke-width:3.5px;stroke-linejoin:round}
+.terreno .n.acq{fill:var(--onda);fill:color-mix(in oklab,var(--onda) 70%,var(--ink));stroke:var(--acqua);letter-spacing:.04em}
+.mare .terreno .n.acq{stroke:var(--mare)}
+/* la piega del foglio */
+.carta::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent calc(50% - 26px),var(--piega1) 50%,var(--piega2) calc(50% + 1px),transparent calc(50% + 26px))}
+.segno{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;z-index:1}
+.segno i{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--testa);color:var(--testa-ink);box-shadow:0 0 0 2px var(--terra)}
+.segno svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.segno[aria-current]{z-index:3}
+.segno[aria-current] i{background:var(--sen);color:var(--sen-ink);width:34px;height:34px;box-shadow:0 0 0 2px var(--terra),0 0 0 3px var(--ink)}
+.segno[aria-current] svg{width:21px;height:21px}
+.segno b{position:absolute;left:calc(50% + 21px);top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--testa);color:var(--testa-ink);font-size:13.5px;font-weight:500;line-height:1;padding:7px 9px;border-radius:4px;display:none}
+.segno.sx b{left:auto;right:calc(50% + 21px)}
+.segno[aria-current] b,.segno.fisso b{display:block}
+.segno.fisso b{background:var(--foglio);color:var(--ink);box-shadow:0 0 0 1px var(--riga);left:calc(50% + 17px)}
+.segno.fisso.sx b{right:calc(50% + 17px)}
+
+/* la scheda del taccuino */
+.scheda{position:relative;z-index:4;margin:0 12px;border-radius:14px;overflow:hidden;background:var(--foglio);box-shadow:0 0 0 1px var(--ink),var(--alza)}
+.carta+.scheda{margin-top:-34px}
+.scheda header{background:var(--testa);color:var(--testa-ink);padding:12px 16px 16px}
+.scheda header .su{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.scheda header time{display:block;font-family:var(--testo);font-weight:600;font-size:46px;line-height:1;letter-spacing:-.04em;margin-top:8px}
+.scheda h2{font-size:27px;line-height:1.06}
+.quadretti{background:linear-gradient(var(--griglia) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,var(--griglia) 1px,transparent 1px) 0 0/8px 8px,var(--foglio)}
+.scheda .corpo{padding:16px}
+.scheda .corpo p{margin-top:8px}
+.celle{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.celle>div{padding:12px 16px 12px;min-width:0;border-bottom:1px solid var(--ink);margin-bottom:-1px}
+.celle>div:nth-child(odd):not(.larga){border-right:1px solid var(--ink)}
+.celle .larga{grid-column:1/-1}
+.celle dt,.celle .et{display:block;font-size:14px;line-height:1.3;color:var(--ink2)}
+.celle dd{margin:0;font-weight:500;line-height:1.38}
+.passi{display:grid;grid-template-columns:58px 1fr 58px;border-top:1px solid var(--ink);background:var(--foglio)}
+.passi>*{min-height:58px;display:grid;place-items:center}
+.passi>:first-child{border-right:1px solid var(--ink)}.passi>:last-child{border-left:1px solid var(--ink)}
+.passi button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.passi button:disabled{background:var(--carta);color:color-mix(in oklab,var(--ink2) 45%,var(--carta));cursor:default}
+.scheda>.tasti{padding:12px;border-top:1px solid var(--ink)}
+
+/* foto: lastre incollate nel libro */
+figure{margin:32px var(--m) 0}
+figure .ph,figure.p{border-radius:10px;overflow:hidden}
+figure.p{aspect-ratio:4/5}figure.p.oriz{aspect-ratio:3/2}
+figure.larga{margin:0;border-radius:0;aspect-ratio:4/3.3}
+figure.d,figure.s{display:grid;grid-template-columns:30% 1fr;gap:16px;align-items:end}
+figure.s{grid-template-columns:1fr 30%}
+figure.d .ph,figure.s .ph{aspect-ratio:4/5}
+figure.d .ph{order:2}
+figcaption{font-size:15px;line-height:1.36;color:var(--ink2);border-top:1px solid var(--ink);padding-top:8px}
+
+/* titoli di sezione ed elenchi a righe */
+.cap{font-size:34px;padding:52px var(--m) 16px}
+.righe{margin:0 var(--m);border-top:1px solid var(--ink)}
+.righe>*{border-bottom:1px solid var(--riga)}
+.tappa{display:grid;grid-template-columns:62px 1fr;gap:0 12px;padding:16px 0 16px}
+.tappa time{font-size:15.5px;line-height:27px}
+.tappa h3{font-size:23px;line-height:1.16;letter-spacing:-.02em}
+.tappa h3 a{text-decoration-color:var(--sen);text-decoration-thickness:2px}
+.tappa p{margin-top:4px;color:var(--ink2)}
+.tappa .link{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}
+.lastra{border:0!important;padding-bottom:28px}
+.lastra figure{margin:8px 0 0}
+
+/* domani */
+.domani{display:grid;grid-template-columns:44% 1fr;margin:56px 12px 0;min-height:170px;text-decoration:none;border-radius:14px;overflow:hidden;background:var(--testa);color:var(--testa-ink)}
+.domani .ph{position:relative}.domani img{position:absolute;inset:0}
+.domani div:last-child{padding:16px;align-self:end}
+.domani h2{font-size:30px;margin-top:4px}
+
+/* luoghi */
+.campo{position:relative;display:block;margin-top:16px}
+.campo span{position:absolute;left:15px;top:8px;font-size:13.5px;line-height:1.2;color:var(--ink2)}
+.campo input{width:100%;height:60px;padding:22px 14px 6px;border:1px solid var(--ink2);border-radius:var(--r);background:var(--foglio);color:var(--ink);font:500 18px Bai,sans-serif;appearance:none}
+.voce{display:grid;grid-template-columns:1fr 104px;gap:16px;padding:16px 0;text-decoration:none;align-items:center}
+.voce h3{font-size:24px;line-height:1.08}
+.voce p{margin-top:4px;font-size:16px;line-height:1.4;color:var(--ink2)}
+.voce .ph{height:104px;border-radius:8px;overflow:hidden}
+.vuoto{padding:32px var(--m)}
+
+/* scheda di un luogo: il nome come lo scriverebbe un copista */
+.nero{--piega1:oklch(0% 0 0/.28);--piega2:oklch(100% 0 0/.04);background:var(--nero);color:var(--giallo);padding:calc(env(safe-area-inset-top) + 4px) var(--m) 8px;position:relative;border-bottom:1px solid var(--nero-riga)}
+.nero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent calc(52% - 20px),var(--piega1) 52%,var(--piega2) calc(52% + 1px),transparent calc(52% + 24px))}
+.nero a{display:inline-flex;align-items:center;min-height:44px;position:relative;z-index:1}
+.nero h2{font-size:84px;line-height:1.5;font-weight:700;white-space:nowrap;letter-spacing:0;text-wrap:nowrap}
+.alta{aspect-ratio:1/1.06;background:var(--ombra)}
+.titolo{padding:24px var(--m) 24px}
+.titolo h1{font-size:clamp(44px,14vw,66px);letter-spacing:-.045em;line-height:.98}
+.titolo p{margin-top:12px;font-size:20px;line-height:1.4}
+.testo{padding:36px var(--m) 0}
+.testo p+p{margin-top:16px}
+.dett{padding:16px 0 16px}
+.dett h3{font-size:20px;line-height:1.2;letter-spacing:-.015em}
+.dett p{margin-top:4px;color:var(--ink2)}
+.cerco{display:grid;grid-template-columns:28px 1fr;gap:16px;cursor:pointer}
+input[type=checkbox]{appearance:none;width:28px;height:28px;margin:0;border:1.5px solid var(--ink);border-radius:5px;background:var(--foglio);cursor:pointer;display:grid;place-items:center}
+input[type=checkbox]:checked{background:var(--sen);border-color:var(--ink)}
+input[type=checkbox]:checked::after{content:"";width:7px;height:13px;border:solid var(--sen-ink);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(42deg)}
+.grosso{margin:44px 12px 0;border-radius:14px;background:var(--sen);color:var(--sen-ink);padding:20px 20px 20px}
+.grosso b{display:block;font-size:clamp(70px,24vw,116px);line-height:.92;letter-spacing:-.055em;font-weight:600;white-space:nowrap}
+.grosso p{margin-top:12px;font-weight:500}
+.piatto{padding:16px 0 12px}
+.piatto h3{font-size:21px;letter-spacing:-.015em}
+.piatto [lang=th]{display:block;color:var(--ink2)}
+.piatto .giu{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15.5px;color:var(--ink2)}
+.piatto .giu a{flex:none;color:var(--ink)}
+.nota{padding:16px var(--m) 0;font-size:15.5px;line-height:1.48;color:var(--ink2)}
+.insomma{margin:48px var(--m) 0;border-top:2px solid var(--ink);padding-top:16px;font-size:24px;line-height:1.3;font-weight:500;letter-spacing:-.015em}
+
+/* biglietti */
+.biglietto{margin:0 12px 20px}
+.biglietto h2{font-size:30px;margin-top:8px}
+.tratta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2px}
+.tratta span{font-size:16px;line-height:1.2;display:block;margin-top:4px}
+.codice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;border-top:1px solid var(--ink)}
+.codice:empty{display:none}
+.codice>div{min-width:0}
+.codice span{display:block;font-size:14px;line-height:1.3;color:var(--ink2)}
+.codice b{display:block;font-family:var(--cifre);font-weight:500;font-size:25px;line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}
+.codice .tasto{flex:none}
+.soldi{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:12px 0;text-decoration:none;align-items:end}
+.soldi span{grid-column:1/-1;font-size:15px;color:var(--ink2)}
+.soldi h3{font-size:22px;line-height:1.2}
+.soldi b{font-weight:600;font-size:20px;white-space:nowrap}
+.apri .tasto{width:100%;margin-top:12px}
+.apri p{margin-top:12px}
+
+/* aiuto */
+.sos{display:grid;gap:12px;padding:0 12px}
+.sos a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:92px;padding:12px 20px;text-decoration:none;border-radius:14px;background:var(--testa);color:var(--testa-ink)}
+.sos a.sen{background:var(--sen);color:var(--sen-ink)}
+.sos b{font-size:50px;line-height:1;letter-spacing:-.045em;font-weight:600}
+.sos b.lungo{font-size:21px;letter-spacing:-.01em;white-space:nowrap}
+.scelta{display:flex;gap:3px;padding:3px;border:1px solid var(--ink);border-radius:9px;background:var(--foglio)}
+.scelta button{flex:1;min-height:46px;text-align:center;border-radius:var(--r);font-weight:500}
+.scelta button[aria-pressed=true]{background:var(--sen);color:var(--sen-ink);font-weight:600}
+.frase-thai{display:block;width:100%;padding:12px 0;min-height:66px}
+.frase-thai b{display:block;font-weight:500}
+.frase-thai span{color:var(--ink2);font-size:16px}
+
+/* cartello per il tassista: foglio nero, scrittura gialla */
+dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100dvh;background:var(--nero);color:var(--giallo)}
+.cart{min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 20px);max-width:640px;margin:auto}
+.cart .grande{font-size:clamp(46px,15vw,88px);font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.cart .grande.lungo{font-size:clamp(30px,9vw,54px)}
+.cart .tasto{width:100%;margin-top:16px}
+
+@media (prefers-reduced-motion:no-preference){
+  .rotta{stroke-dashoffset:0;animation:cammina 1.4s ease-out 1}
+  @keyframes cammina{from{stroke-dashoffset:95}}
+  .segno i{transition:background-color .16s}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+}
+
+/* aggiunte */
+[hidden]{display:none!important}
+.celle.prime{border-top:0}
+button.filo{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.corpo strong{font-weight:600;font-size:19px;line-height:1.25;display:block}
+.fila{padding:0 12px 12px}
+.sotto{padding:0 var(--m) 16px;color:var(--ink2)}
+.campo:has(input:placeholder-shown):not(:focus-within) span{top:19px;font-size:17px}
+.segno.fisso.sx b{left:auto}
+.capo .su button{flex:none}
+.terreno .n.acq{fill:color-mix(in oklab,var(--onda) 45%,var(--ink))}
+.passata{opacity:.82}
+.cart .grande.numero{font-family:var(--cifre);font-size:clamp(38px,12.5vw,80px);font-weight:500;line-height:1.15;letter-spacing:-.03em}
+.cart .banco{font-size:25px;line-height:1.35;margin-top:24px}
+/* documenti: sempre su bianco, anche con la carta nera, perche' i lettori li leggano */
+.capo h1.doc{font-size:30px}
+.foglio{margin:0 12px 14px;background:#fff;color:#111;border:1px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.foglio img{display:block;width:100%;height:auto}
+.foglio p{padding:16px}
+.passa{margin:0 12px 14px;padding:14px;background:#fff;color:#111;border:1px solid var(--ink);border-radius:var(--r);text-align:center}
+.passa .foglio{margin:0 auto;border:0;border-radius:0}
+.passa .qr{max-width:280px}
+.passa p{font-weight:600;font-size:18px}
+.domani>div{min-width:0}
