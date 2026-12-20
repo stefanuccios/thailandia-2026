@@ -231,14 +231,14 @@ const LUOGHI = {
     numero: ['8', 'Gli incontri del mercoledì, da cinque riprese ciascuno'],
     sapere: 'I calci valgono più dei pugni. Un pugno che non fa barcollare quasi non conta, una tibia sulle costole sì: per questo chi sembra prenderle di più a volte vince.',
     attenti: [
-      ['Biglietti', 'Sul sito dello stadio o alla cassa. Fuori c’è chi vende posti “speciali” allo stesso prezzo o peggio.'],
-      ['Che posto prendere', 'Seconda classe: si vede tutto e si sta accanto a chi scommette. A bordo ring si vede meglio e si capisce meno.'],
+      ['Biglietti', 'Li avete già. Fuori c’è chi offre posti “speciali”: tirate dritto.'],
+      ['Il vostro posto', 'Terza classe, settore 11: in alto, tra i tifosi e chi scommette. Non c’è numero, quindi chi arriva prima sceglie.'],
       ['Scommesse', 'Guardatele e basta.'],
       ['Stanchezza', 'Arrivate da dodici ore di giornata. Se a Erawan avete fatto tardi, gli ultimi quattro incontri bastano.']
     ],
-    quando: 'Porte alle 17, primo incontro verso le 18. I più forti sono a metà serata: entrare alle 19 va bene.',
-    pratico: [['Prezzo', 'Seconda classe 1.500 baht circa'], ['Tempo', 'Due o tre ore'], ['Altri posti', 'Terza classe 1.000, bordo ring 2.500'], ['Dall’hotel', 'Dieci minuti di taxi'], ['Controllato', '19 dicembre 2026. Il 30 è in calendario sul sito ufficiale; i prezzi vengono dai rivenditori.']],
-    link: ['Calendario e biglietti ufficiali', 'https://rajadamnern.com/tickets/'],
+    quando: 'Si comincia alle 18 e si finisce alle 21:30. I più forti sono a metà serata, ma il posto è libero: meglio esserci per l’inizio.',
+    pren: 'muay', pratico: [['Biglietti', 'Già pagati, 900 baht a testa'], ['Orario', 'Dalle 18 alle 21:30'], ['Da mangiare', 'Dentro lo stadio'], ['Dall’hotel', 'Dieci minuti di taxi'], ['Controllato', '20 dicembre 2026, sui vostri biglietti']],
+    link: ['Il sito dello stadio', 'https://rajadamnern.com/tickets/'],
     insomma: 'Anche se la boxe non vi interessa, andateci per il rumore.'
   },
 
@@ -573,9 +573,9 @@ const GIORNI = [
   { n: 30, m: 'dic', g: 'Mercoledì', foto: 'erawan', mappa: 'erawan', titolo: 'Erawan', frase: 'Sveglia presto, bagno nelle cascate, e la sera i pugni.', vista: { paese: [190, 210] }, tappe: [
     { t: '06:00', mappa: 'paese', da: 'siri2', p: 'erawan', s: 'auto', nome: 'Si parte con l’autista', txt: 'Tre ore di strada: si dorme in macchina. Costume sotto i vestiti e scarpe che si possono bagnare.', chiama: ['Chiama il parco', '+6634574222'] },
     { t: '09:00', p: 'erawan', luogo: 'erawan', txt: 'Subito in alto, poi si scende di piscina in piscina.' },
-    { t: '13:30', s: 'cibo', nome: 'Pranzo e rientro', txt: 'Ai banchi fuori dal parco, poi tre ore per tornare.' },
-    { t: '17:00', mappa: 'banglamphu', p: 'siri2', s: 'letto', nome: 'In hotel', txt: 'Doccia, un’ora sdraiati, e qualcosa da mangiare prima di uscire.' },
-    { t: '19:00', mappa: 'banglamphu', luogo: 'muay', txt: 'Dieci minuti di taxi dall’hotel. Il mercoledì è la serata tradizionale. Si comincia verso le 18, i più forti sono a metà.', foto: ['muay', 'p', ''] } ] },
+    { t: '13:00', s: 'cibo', nome: 'Pranzo e rientro', txt: 'Ai banchi fuori dal parco. In macchina entro le 13:45: sono tre ore, e alle 18 cominciano gli incontri.' },
+    { t: '17:00', mappa: 'banglamphu', p: 'siri2', s: 'letto', nome: 'In hotel', txt: 'Doccia e cambio. Si riparte alle 17:40: da mangiare c’è dentro lo stadio.' },
+    { t: '18:00', pren: 'muay', mappa: 'banglamphu', luogo: 'muay', txt: 'Dieci minuti di taxi dall’hotel. Settore 11, posto libero: chi arriva prima sceglie. Se fate tardi non è grave, i più forti sono a metà serata.', foto: ['muay', 'p', ''] } ] },
   { n: 31, m: 'dic', g: 'Giovedì', foto: 'khaosan', mappa: 'banglamphu', titolo: 'Capodanno', frase: 'Un giorno lento, perché la notte sarà lunga.', tappe: [
     { t: '10:00', p: 'thachang', luogo: 'thonburi', txt: 'Barca a coda lunga tra le case sull’acqua.', foto: ['canale', 'd', 'Il motore è quello di un camion.'] },
     { t: '15:00', p: 'siri2', s: 'letto', nome: 'Massaggio e niente altro', txt: 'Vicino all’hotel ce n’è uno ogni cinquanta metri.', cerca: 'thai massage near Bunsiri Road Bangkok' },
@@ -662,6 +662,11 @@ const BIGLIETTI = [
     sul: [['Per il taxi', 'Nell’app cercate l’indirizzo, non il nome: fino a poco fa si chiamava The Warehouse.'],
       ['A piedi', 'Khao San a 8 minuti, il Wat Pho a 16, la metropolitana di Sam Yot a 15.'],
       ['L’ultimo giorno', 'Gli orari di arrivo e partenza vengono dai siti di prenotazione, non dalla nostra ricevuta: chiedete conferma al banco.']] },
+  { id: 'muay', avviso: 'All’ingresso fate leggere il codice dal telefono, uno a testa.', g: 30, d: '30 dic', tipo: 'Muay Thai', da: 'Rajadamnern', chi: 'Terza classe, settore 11', note: 'Dalle 18 alle 21:30. Posto libero, già pagato.', k: 'muay', maps: 'Rajadamnern Boxing Stadium',
+    righe: [['Inizio', 'Mercoledì 30, alle 18'], ['Fine', '21:30'], ['Posti', 'Terza classe, settore 11, senza numero'], ['Da pagare', 'Niente'], ['Da mangiare', 'Dentro lo stadio']],
+    sul: [['Un codice a testa', 'I tre biglietti sono tutti a nome di Nico. Ognuno mostra il suo, e conviene entrare insieme.'],
+      ['Il posto', 'Non è assegnato: prima arrivate, meglio scegliete. Puntate al centro della gradinata.'],
+      ['Se cambiate idea', 'Non si rimborsano, a meno che annullino la serata.']] },
   { id: 'treno', avviso: 'Sul treno il biglietto va mostrato stampato: questa è la copia di riserva.', g: 1, d: '1 gen', tipo: 'Treno', da: 'Ayutthaya', oda: '21:09', a: 'Chiang Mai', oa: '08:45', chi: 'Treno 13, carrozza 10', note: 'Cuccette 5, 6 e 7. Portate i biglietti stampati.', k: 'treno', maps: 'Ayutthaya Railway Station', tel: '1690', chiama: 'Chiama le ferrovie',
     righe: [['In stazione', 'Alle 20:40'], ['Carrozza', '10, seconda classe'], ['Cuccette', 'Stefano 5 sopra, Nico 6 sotto, Edoardo 7 sopra'], ['Da pagare', 'Niente']],
     sul: [['Il biglietto di carta', 'Il controllore lo vuole stampato. Ognuno ha il suo, col proprio nome: passaporto a portata di mano.']] },
