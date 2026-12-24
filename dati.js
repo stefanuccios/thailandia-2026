@@ -554,12 +554,11 @@ const LUOGHI = {
 const GIORNI = [
   { n: 27, m: 'dic', g: 'Domenica', foto: 'volo', mappa: 'volo', titolo: 'Si parte', frase: 'Due voli: stanotte fino a Delhi, domani da Delhi a Bangkok.', tz: 'Europe/Rome', oltre: ['bkk', 'Bangkok, domani', 28], tappe: [
     { t: '18:00', pren: 'ai138', p: 'mxp', s: 'aereo', nome: 'Malpensa, terminal 1', txt: 'Con voi: passaporto, biglietti stampati e la conferma del TDAC, che vi chiedono a Bangkok.', maps: 'Malpensa Airport Terminal 1' },
-    { t: '20:55', pren: 'ai138', da: 'mxp', p: 'del', s: 'aereo', nome: 'Air India 138 per Delhi', txt: 'Una notte in volo. Si arriva domani alle 10:25, ora indiana: quattro ore e mezza avanti. Alle 12:20 c’è il secondo volo, per Bangkok.' } ] },
+    { t: '20:55', pren: 'ai138', da: 'mxp', p: 'del', s: 'aereo', nome: 'Air India 138 per Delhi', txt: 'Prima di salire accendete la eSIM. Poi una notte in volo. Si arriva domani alle 10:25, ora indiana: quattro ore e mezza avanti. Alle 12:20 c’è il secondo volo, per Bangkok.' } ] },
   { n: 28, m: 'dic', g: 'Lunedì', foto: 'notte-bangkok', mappa: 'banglamphu', titolo: 'Bangkok', frase: 'Si cambia aereo a Delhi, e la sera il primo piatto di noodles a Bangkok.', tappe: [
     { t: '10:25', bk: '11:55', mappa: 'volo', p: 'del', s: 'aereo', nome: 'Delhi, si cambia aereo', txt: 'Ora indiana. Avete 1 ora e 55, sempre al terminal 3: seguite “International transfers”, passate il controllo di sicurezza e andate al gate.' },
     { t: '12:20', bk: '13:50', pren: 'ai2332', mappa: 'volo', da: 'del', p: 'bkk', s: 'aereo', nome: 'Air India 2332 per Bangkok', txt: 'Ora indiana. Quattro ore e 20 di volo, si atterra alle 18:10. A Bangkok è un’ora e mezza più tardi.' },
     { t: '18:10', mappa: 'volo', p: 'bkk', s: 'aereo', nome: 'Bangkok, Suvarnabhumi', txt: 'Dopo i passaporti prelevate un po’ di baht. Poi taxi dalla fila ufficiale al piano 1, oppure Grab.', maps: 'Suvarnabhumi Airport' },
-    { t: '18:20', mappa: 'volo', p: 'bkk', s: 'rete', nome: 'Accendete la eSIM', txt: 'Mentre siete in fila ai passaporti. Ci mette 10-15 minuti, la prima volta.', guida: ['#esim', 'Come si fa'] },
     { t: '20:00', pren: 'siri', p: 'siri2', s: 'letto', nome: 'Siri Oriental', txt: 'L’hotel, a Banglamphu. Quattro notti con colazione.', maps: 'Siri Oriental Bangkok 120 Bunsiri Road', come: 'driving', foto: ['khaosan-2', 'd', 'Khao San è a otto minuti a piedi.'] },
     { t: '21:00', p: 'rambuttri', s: 'cibo', nome: 'Cena sotto casa', txt: 'Soi Rambuttri e Phra Athit: banchi di noodles e bar sotto gli alberi. Poi a letto, domani si comincia presto.', maps: 'Soi Rambuttri Bangkok', come: 'walking' } ] },
   { n: 29, m: 'dic', g: 'Martedì', foto: 'arun-notte', mappa: 'templi', titolo: 'I templi', frase: 'Tre templi sul fiume, un massaggio, e la sera si mangia in piedi a Chinatown.', tappe: [
@@ -646,7 +645,7 @@ const GIORNI = [
   { n: 12, m: 'gen', g: 'Martedì', foto: 'ritorno', mappa: 'volo', titolo: 'A casa', frase: 'Diciassette giorni dopo.', tappe: [
     { t: '05:00', pren: 'ai2333', p: 'bkk', s: 'aereo', nome: 'Check-in', txt: 'A piedi dall’hotel.' },
     { t: '07:55', pren: 'ai2333', da: 'bkk', p: 'del', s: 'aereo', nome: 'Air India 2333 per Delhi', txt: 'Si arriva alle 11:00, ora indiana. Poi 2 ore e 25 per cambiare, sempre al terminal 3.' },
-    { t: '13:25', bk: '14:55', pren: 'ai137', da: 'del', p: 'mxp', s: 'aereo', nome: 'Air India 137 per Malpensa', txt: 'Ora indiana. Si atterra alle 19:25, al terminal 1. Poi spegnete la eSIM e rimettete la SIM italiana nei dati mobili.' } ] }
+    { t: '13:25', bk: '14:55', pren: 'ai137', da: 'del', p: 'mxp', s: 'aereo', nome: 'Air India 137 per Malpensa', txt: 'Ora indiana. Si atterra alle 19:25, al terminal 1.' } ] }
 ];
 
 const BIGLIETTI = [
@@ -714,22 +713,7 @@ const CONTANTI = [
 ];
 
 /* quando qualcosa va storto */
-const ESIM = [
-  ['1. Accendete Nomad', 'Impostazioni, Rete e Internet, SIM: accendete Nomad. La SIM italiana resta accesa, per gli SMS della banca.'],
-  ['2. Internet da Nomad', 'Nella stessa pagina, in Dati mobili, scegliete Nomad.'],
-  ['3. Roaming acceso su Nomad', 'Entrate in Nomad e accendete Roaming.'],
-  ['4. Roaming spento sulla SIM italiana', 'Entrate nella SIM italiana e controllate che Roaming sia spento: così non spende.'],
-  ['5. Aspettate', 'La prima volta può metterci 10-15 minuti.']
-];
-const ESIM_NO = [
-  ['Ancora niente internet', 'Riavviate il telefono. Poi entrate in Nomad e scegliete a mano la rete AIS.'],
-  ['Controllate l’APN', 'È dentro le impostazioni di Nomad. Deve essere altanwifi. Se non va, provate globaldata, poi isp.'],
-  ['Se non basta', 'Wi-Fi dell’aeroporto e assistenza di Nomad. Oppure una SIM ai banchi degli arrivi.', 'https://www.nomadesim.com/', 'Sito di Nomad'],
-  ['Non cancellatela', 'La eSIM si installa una volta sola. Spegnerla va bene, eliminarla no.'],
-  ['WhatsApp chiede di cambiare numero', 'Rispondete di no: resta il vostro.']
-];
 const GUAI = [
-  ['Internet non funziona', 'I passaggi per la eSIM, uno alla volta.', '#esim', 'Apri i passaggi'],
   ['Perso il volo in coincidenza', 'I due voli Air India sono su un solo biglietto: al suo banco dei voli in coincidenza devono trovarvi posto sul successivo. Non ricomprate niente. Chiedete anche i pasti e, se si dorme lì, l’hotel.'],
   ['La valigia non arriva', 'Non uscite dalla sala dei nastri. Al banco dei bagagli smarriti fatevi dare il foglio con il numero di pratica, e lasciate l’indirizzo del prossimo hotel.'],
   ['Rubati telefono o portafoglio', 'Bloccate le carte dall’app della banca, anche da un altro telefono. Poi la polizia turistica, 1155: fatevi fare la denuncia scritta.'],
