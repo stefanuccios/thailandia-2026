@@ -554,7 +554,7 @@ const LUOGHI = {
 const GIORNI = [
   { n: 27, m: 'dic', g: 'Domenica', foto: 'volo', mappa: 'volo', titolo: 'Si parte', frase: 'Due voli: stanotte fino a Delhi, domani da Delhi a Bangkok.', tz: 'Europe/Rome', oltre: ['bkk', 'Bangkok, domani', 28], tappe: [
     { t: '18:00', pren: 'ai138', p: 'mxp', s: 'aereo', nome: 'Malpensa, terminal 1', txt: 'Con voi: passaporto, biglietti stampati e la conferma del TDAC, che vi chiedono a Bangkok.', maps: 'Malpensa Airport Terminal 1' },
-    { t: '20:55', pren: 'ai138', da: 'mxp', p: 'del', s: 'aereo', nome: 'Air India 138 per Delhi', txt: 'Prima di salire accendete la eSIM. Poi una notte in volo. Si arriva domani alle 10:25, ora indiana: quattro ore e mezza avanti. Alle 12:20 c’è il secondo volo, per Bangkok.' } ] },
+    { t: '20:55', pren: 'ai138', da: 'mxp', p: 'del', s: 'aereo', nome: 'Air India 138 per Delhi', txt: 'Una notte in volo. Si arriva domani alle 10:25, ora indiana: quattro ore e mezza avanti. Alle 12:20 c’è il secondo volo, per Bangkok.' } ] },
   { n: 28, m: 'dic', g: 'Lunedì', foto: 'notte-bangkok', mappa: 'banglamphu', titolo: 'Bangkok', frase: 'Si cambia aereo a Delhi, e la sera il primo piatto di noodles a Bangkok.', tappe: [
     { t: '10:25', bk: '11:55', mappa: 'volo', p: 'del', s: 'aereo', nome: 'Delhi, si cambia aereo', txt: 'Ora indiana. Avete 1 ora e 55, sempre al terminal 3: seguite “International transfers”, passate il controllo di sicurezza e andate al gate.' },
     { t: '12:20', bk: '13:50', pren: 'ai2332', mappa: 'volo', da: 'del', p: 'bkk', s: 'aereo', nome: 'Air India 2332 per Bangkok', txt: 'Ora indiana. Quattro ore e 20 di volo, si atterra alle 18:10. A Bangkok è un’ora e mezza più tardi.' },
