@@ -553,6 +553,7 @@ const LUOGHI = {
 /* foto: p = pagina intera, d = a destra, s = a sinistra */
 const GIORNI = [
   { n: 27, m: 'dic', g: 'Domenica', foto: 'volo', mappa: 'volo', titolo: 'Si parte', frase: 'Due voli: stanotte fino a Delhi, domani da Delhi a Bangkok.', tz: 'Europe/Rome', oltre: ['bkk', 'Bangkok, domani', 28], tappe: [
+    { t: '17:05', pren: 'malpensa', s: 'treno', nome: 'Il treno per Malpensa', txt: 'Da Milano Porta Garibaldi, 43 minuti. Si scende al terminal 1.', maps: 'Milano Porta Garibaldi' },
     { t: '18:00', pren: 'ai138', p: 'mxp', s: 'aereo', nome: 'Malpensa, terminal 1', txt: 'Con voi: passaporto, biglietti stampati e la conferma del TDAC, che vi chiedono a Bangkok.', maps: 'Malpensa Airport Terminal 1' },
     { t: '20:55', pren: 'ai138', da: 'mxp', p: 'del', s: 'aereo', nome: 'Air India 138 per Delhi', txt: 'Una notte in volo. Si arriva domani alle 10:25, ora indiana: quattro ore e mezza avanti. Alle 12:20 c’è il secondo volo, per Bangkok.' } ] },
   { n: 28, m: 'dic', g: 'Lunedì', foto: 'notte-bangkok', mappa: 'banglamphu', titolo: 'Bangkok', frase: 'Si cambia aereo a Delhi, e la sera il primo piatto di noodles a Bangkok.', tappe: [
@@ -649,6 +650,10 @@ const GIORNI = [
 ];
 
 const BIGLIETTI = [
+  { id: 'malpensa', avviso: 'Un codice a testa, da mostrare al controllore dal telefono.', g: 27, d: '27 dic', tipo: 'Treno', da: 'Porta Garibaldi', oda: '17:05', a: 'Malpensa', oa: '17:48', chi: 'Trenord 2962', note: 'Prima classe, posto libero. Si scende al terminal 1.', k: 'malpensa', maps: 'Milano Porta Garibaldi',
+    righe: [['Partenza', 'Milano Porta Garibaldi'], ['Arrivo', 'Malpensa, terminal 1'], ['Posti', 'Prima classe, senza numero'], ['Da pagare', 'Niente']],
+    sul: [['Non si timbra', 'Il biglietto si convalida da solo alla partenza del treno.'],
+      ['Se volete un altro treno', 'Si cambia dal link nella mail di Trenitalia, prima della partenza. Ce l’ha Edoardo.']] },
   { id: 'ai138', avviso: 'Non è la carta d’imbarco: quella arriva col check-in.', g: 27, d: '27 dic', tipo: 'Volo', da: 'Malpensa', oda: '20:55', a: 'Delhi', oa: '10:25', chi: 'Air India 138', note: 'Terminal 1. Arrivo il giorno dopo, ora indiana.', k: 'airindia', maps: 'Malpensa Airport Terminal 1',
     righe: [['In aeroporto', 'Verso le 18'], ['Terminal', '1, si arriva al 3'], ['Posti', 'Edoardo 40E, Nico 40D, Stefano 40F'], ['Bagaglio', 'Una valigia a testa, e 7 kg a mano']],
     sul: [['Al check-in', 'Passaporto e biglietto stampato. Chiedete che le valigie vadano dirette a Bangkok e fatevi dare subito anche la seconda carta d’imbarco.'],
@@ -696,13 +701,12 @@ const BIGLIETTI = [
   { id: 'vietjet', avviso: 'Non è la carta d’imbarco: quella arriva col check-in. Il foglio con i prezzi mostra le tre valigie pagate.', g: 11, d: '11 gen', tipo: 'Volo', da: 'Krabi', oda: '16:30', a: 'Bangkok', oa: '17:55', chi: 'Thai VietJet 343', note: 'Check-in online dal 10 gennaio alle 16:30.', k: 'vietjet', maps: 'Krabi International Airport', web: ['Check-in', 'https://www.vietjetair.com/'],
     righe: [['In aeroporto', 'Verso le 14:30'], ['Bagaglio', '15 kg in stiva'], ['Posti', 'Si scelgono al check-in online'], ['Arrivo', 'Suvarnabhumi, lo stesso del volo di domani']],
     sul: [['Il check-in', 'Si apre 24 ore prima. Fatelo in tutti e tre insieme, così state vicini.']] },
-  { id: 'ai2333', avviso: 'Il foglio dice ancora 06:50, ma si parte alle 07:55. Non è la carta d’imbarco: quella arriva col check-in.', g: 12, d: '12 gen', tipo: 'Volo', da: 'Bangkok', oda: '07:55', a: 'Delhi', oa: '11:00', chi: 'Air India 2333', note: 'Check-in verso le 5.', k: 'airindia', maps: 'Suvarnabhumi Airport',
-    righe: [['In aeroporto', 'Verso le 5'], ['Terminal a Delhi', '3'], ['Posti', 'Edoardo 29B, Nico 29A, Stefano 29C'], ['Bagaglio', 'Una valigia a testa, e 7 kg a mano']],
-    sul: [['L’orario', 'Sul biglietto stampato c’è ancora quello vecchio, 06:50. Dal 23 dicembre è 07:55, con arrivo a Delhi alle 11:00.'],
-      ['Al check-in', 'Chiedete le valigie dirette a Malpensa e tutte e due le carte d’imbarco.']] },
-  { id: 'ai137', avviso: 'Il foglio dice ancora 13:45, ma si parte alle 13:25. Non è la carta d’imbarco: quella arriva col check-in.', g: 12, d: '12 gen', tipo: 'Volo', da: 'Delhi', oda: '13:25', a: 'Malpensa', oa: '19:25', chi: 'Air India 137', note: '2 ore e 25 per cambiare aereo.', k: 'airindia',
+  { id: 'ai2333', avviso: 'Non è la carta d’imbarco: quella arriva col check-in.', g: 12, d: '12 gen', tipo: 'Volo', da: 'Bangkok', oda: '07:55', a: 'Delhi', oa: '11:00', chi: 'Air India 2333', note: 'Check-in verso le 5.', k: 'airindia', maps: 'Suvarnabhumi Airport',
+    righe: [['In aeroporto', 'Verso le 5'], ['Terminal a Delhi', '3'], ['Posti', 'Da scegliere al check-in'], ['Bagaglio', 'Una valigia a testa, e 7 kg a mano']],
+    sul: [['Al check-in', 'Chiedete le valigie dirette a Malpensa e tutte e due le carte d’imbarco.']] },
+  { id: 'ai137', avviso: 'Non è la carta d’imbarco: quella arriva col check-in.', g: 12, d: '12 gen', tipo: 'Volo', da: 'Delhi', oda: '13:25', a: 'Malpensa', oa: '19:25', chi: 'Air India 137', note: '2 ore e 25 per cambiare aereo.', k: 'airindia',
     righe: [['Terminal', '3, si arriva al terminal 1'], ['Posti', 'Edoardo 38G, Nico 38H, Stefano 38J']],
-    sul: [['L’orario', 'Sul biglietto stampato c’è ancora quello vecchio, 13:45. Dall’8 dicembre è 13:25.']] }
+    sul: [['A Delhi', 'Seguite “International transfers”, passate il controllo di sicurezza e andate al gate.']] }
 ];
 
 /* da avere in tasca, perché lì non prendono altro */
