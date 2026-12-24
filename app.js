@@ -44,7 +44,7 @@ const dove = (t, L) => {
 const tastoChiama = (t, cls) => t.chiama ? `<a class="${cls}" href="tel:${t.chiama[1]}">${t.chiama[0]}</a>` : '';
 const tasti = (t, L) => {
   const d = dove(t, L);
-  return d || t.chiama || t.pren ? `<div class="tasti">${d ? `<a class="tasto sen" href="${d[0]}" ${fuori}>${d[1]}</a>` : ''}${t.pren ? `<a class="tasto" href="#biglietto/${t.pren}">Prenotazione</a>` : ''}${tastoChiama(t, 'tasto')}</div>` : '';
+  return d || t.chiama || t.pren || t.guida ? `<div class="tasti">${t.guida ? `<a class="tasto sen" href="${t.guida[0]}">${t.guida[1]}</a>` : ''}${d ? `<a class="tasto sen" href="${d[0]}" ${fuori}>${d[1]}</a>` : ''}${t.pren ? `<a class="tasto" href="#biglietto/${t.pren}">Prenotazione</a>` : ''}${tastoChiama(t, 'tasto')}</div>` : '';
 };
 const bottoneTema = () => `<button data-tema>${scuro() ? 'Carta chiara' : 'Carta nera'}</button>`;
 const striscia = att => `<nav class="pieghe" aria-label="Giorni">${GIORNI.map(g => `<a href="#giorno/${g.n}" aria-label="${g.g} ${g.n} ${mese(g)}"${att === g.n ? ' aria-current="page"' : ''}>${g.n}<span class="samut" lang="th" aria-hidden="true">${thai(g.n)}</span></a>`).join('')}</nav>`;
@@ -63,6 +63,7 @@ const SEGNI = {
   mare: 'M2 10.800c1.500-1.300 2.500-1.300 4 0s2.500 1.300 4 0 2.500-1.300 4 0M4 13.800c1.400-.9 2.600-.9 4 0s2.600.9 4 0M4.500 8a3.500 3.500 0 0 1 7 0M8 1.800v1M2.800 4.200l.8.7M13.200 4.200l-.8.7',
   monte: 'M1.500 13.500L6.300 4l3 5.600L11 7l3.500 6.500zM4.700 7.200l1.600 1.200 1.500-1.200',
   festa: 'M2.500 13.500L6 5.500l4.500 4.500zM9 5.500c0-2 1.500-1.500 1.500-3.500M11 7.500c1.500 0 1.500-1.500 3-1.500M12.500 10.500H14M13 3h.01',
+  rete: 'M8 12.800h.01M5.500 10.300a3.500 3.500 0 0 1 5 0M3.300 7.800a6.700 6.700 0 0 1 9.400 0M1.200 5.300a9.800 9.800 0 0 1 13.600 0',
   guanto: 'M4 9V5.500a3 3 0 0 1 3-3h2.500a3 3 0 0 1 3 3V8c0 1.500-1 2-1 3.500v2h-6v-2C5.500 10.500 4 10.500 4 9zM4 6.800h4M5.500 11.500h6'
 };
 const segnoDi = t => t.s || (t.luogo && LUOGHI[t.luogo].segno) || 'letto';
@@ -134,7 +135,7 @@ P.giorno = n => {
   const riga = (t, j) => {
     const L = t.luogo && LUOGHI[t.luogo], nm = nomeT(t), d = dove(t, L);
     return `<section class="tappa${k !== null && j < k ? ' passata' : ''}"><time>${ora(t.t)}</time><div><h3>${L ? `<a href="#luogo/${t.luogo}">${esc(nm)}</a>` : esc(nm)}</h3><p>${esc(t.txt)}</p>
-    ${d || t.chiama || t.pren ? `<div class="link">${d ? `<a class="filo" href="${d[0]}" ${fuori}>${d[1]}</a>` : ''}${t.pren ? `<a class="filo" href="#biglietto/${t.pren}">Prenotazione</a>` : ''}${tastoChiama(t, 'filo')}</div>` : ''}</div></section>${t.foto ? `<div class="lastra">${figura(t.foto, nm)}</div>` : ''}`;
+    ${d || t.chiama || t.pren || t.guida ? `<div class="link">${t.guida ? `<a class="filo" href="${t.guida[0]}">${t.guida[1]}</a>` : ''}${d ? `<a class="filo" href="${d[0]}" ${fuori}>${d[1]}</a>` : ''}${t.pren ? `<a class="filo" href="#biglietto/${t.pren}">Prenotazione</a>` : ''}${tastoChiama(t, 'filo')}</div>` : ''}</div></section>${t.foto ? `<div class="lastra">${figura(t.foto, nm)}</div>` : ''}`;
   };
   return `${striscia(g.n)}<div class="capo"><div class="su"><span>${g.g} ${g.n} ${mese(g)}</span>${bottoneTema()}</div><h1>${esc(g.titolo)}</h1>${k === null ? `<p class="frase">${esc(g.frase)}</p>` : ''}</div>
   ${cartaDi(g)}<section class="scheda" aria-live="polite">${scheda()}</section>
@@ -265,6 +266,11 @@ P.aiuto = () => {
   <p class="nota">Come i libri a fisarmonica dei manoscritti siamesi: carta chiara con inchiostro nero, o carta nera con inchiostro giallo. Mappe disegnate sui dati © OpenStreetMap contributors.</p>`;
 };
 
+P.esim = () => `<div class="capo" ${ALTO}><div class="su"><a class="filo" href="#giorno/28">Lunedì 28 dicembre</a><a class="filo" href="#aiuto">Aiuto</a></div><h1>La eSIM</h1><p class="frase">Si accende appena atterrati a Bangkok. A Delhi non funziona.</p></div>
+  <div class="righe">${ESIM.map(dett).join('')}</div>
+  <h2 class="cap">Se non va</h2><div class="righe">${ESIM_NO.map(dett).join('')}</div>
+  <p class="nota">Vale per la eSIM di Nomad. I nomi dei menu sono quelli del Pixel: su altri telefoni cambiano un po’.</p>`;
+
 /* ---------- navigazione ---------- */
 function mostra(su = true) {
   const ch = location.hash.match(/^#chiave\/(.+)/);
@@ -272,7 +278,7 @@ function mostra(su = true) {
   const [r, x] = (location.hash.slice(1) || 'oggi').split('/'), f = P[r] || P.oggi;
   const disegna = () => {
     veste(); pag.innerHTML = f(x);
-    const sez = { luogo: 'luoghi', giorno: 'oggi', biglietto: 'biglietti', sblocca: 'biglietti', documento: /^polizza/.test(x) ? 'aiuto' : 'biglietti' }[r] || r;
+    const sez = { luogo: 'luoghi', giorno: 'oggi', biglietto: 'biglietti', sblocca: 'biglietti', esim: 'aiuto', documento: /^polizza/.test(x) ? 'aiuto' : 'biglietti' }[r] || r;
     pag.querySelectorAll('[data-doc]').forEach(i => vedi(i.dataset.doc).then(u => i.src = u, () => i.parentNode.innerHTML = '<p>Non si apre. Con la rete attiva, ricaricate la pagina.</p>'));
     menu.querySelectorAll('a').forEach(a => a.hash === '#' + sez ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     const s = $('.pieghe'), c = s && s.querySelector('[aria-current]'); if (c) s.scrollLeft = c.offsetLeft - s.clientWidth / 2 + c.offsetWidth / 2;
