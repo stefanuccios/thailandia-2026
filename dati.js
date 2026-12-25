@@ -735,7 +735,17 @@ const PERSONE = [
       ['Cosa copre', 'Ospedale fino a un milione, rientro in Italia senza limite, visite e farmaci fino a 1.000 euro, dentista urgente 150, ricerca e soccorso 2.000. Valgono trekking leggero, kayak e snorkeling.'],
       ['Cosa non copre', 'Bagagli, danni ad altri, malattie che c’erano già, alcol e droghe, scooter senza la patente giusta, arrampicata e arti marziali.']
     ] },
-  { nome: 'Nico', k: 'nico' },
+  { nome: 'Nico', compagnia: 'Heymondo Viaggio Tranquillità', tel: '+390224128782', telv: '+39 02 2412 8782', mail: 'sinistri.heymondo@imaitalia.it', k: 'nico',
+    nota: 'Dal telefono di Nico la strada più comoda è l’app Heymondo: chiamata gratuita alla centrale e chat con un medico, giorno e notte. Da un altro telefono si chiama il numero, che risponde sempre.',
+    passi: [
+      ['È grave', 'Prima il 1669 o l’ospedale. La centrale la fate chiamare appena si può.'],
+      ['Non è grave', 'Chiamate la centrale prima di andare dal medico e segnate il numero di pratica: per ospedale e pronto soccorso, senza, non rimborsano.'],
+      ['Ricovero', 'La centrale apre la pratica e paga direttamente l’ospedale.'],
+      ['Visita o farmaci', 'Di solito si paga e poi si chiede il rimborso. Tenete diagnosi, ricetta e ricevute originali. Le condizioni prevedono 75 euro a carico suo.'],
+      ['Entro 15 giorni', 'La denuncia si manda anche dal viaggio, dall’app o per mail, con i documenti in PDF.'],
+      ['Cosa copre', 'Ospedale fino a 3 milioni, rientro in Italia senza limite, visite e farmaci fino a 1.000 euro, dentista urgente 250. Valgono trekking, kayak e snorkeling.'],
+      ['Cosa non copre', 'Bagagli, ricerca e soccorso, malattie che c’erano già, alcol e droghe, moto e scooter senza la patente giusta, rafting, quad e arti marziali.']
+    ] },
   { nome: 'Edoardo', k: 'edoardo' }
 ];
 

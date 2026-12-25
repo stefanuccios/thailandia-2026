@@ -254,8 +254,8 @@ P.aiuto = () => {
   <a href="tel:1155"><span>Polizia turistica<br>Parlano inglese</span><b>1155</b></a></div>
   <h2 class="cap">Assicurazione</h2><div class="fila"><div class="scelta">${PERSONE.map((x, i) => `<button data-chi="${i}" aria-pressed="${i === chi}">${x.nome}</button>`).join('')}</div></div>
   <section class="scheda"><div class="corpo quadretti">${p.tel ? `<h2>${p.compagnia}</h2><p>Se potete, chiamate prima di andare in ospedale: vi dicono loro dove, e pagano loro.</p>` : `<p>La polizza di ${p.nome} non c’è ancora nella guida.</p>`}</div>
-  ${codice(riserva('polizze', p.k))}${p.tel ? chiuso(p.k) : ''}${documento('polizza-' + p.k) ? `<div class="tasti"><a class="tasto" href="#documento/polizza-${p.k}">Apri il certificato</a></div>` : ''}${p.tel ? `<div class="tasti"><a class="tasto sen" href="${p.web}" ${fuori}>Chiama via internet</a><a class="tasto" href="tel:${p.tel}">Col telefono</a></div>` : ''}</section>
-  ${p.tel ? `<p class="nota">La eSIM ha solo internet: provate prima la chiamata via internet. La centrale risponde sempre, al ${p.telv}. Per i rimborsi, dopo: <a href="mailto:${p.mail}">${p.mail}</a></p>
+  ${codice(riserva('polizze', p.k))}${p.tel ? chiuso(p.k) : ''}${documento('polizza-' + p.k) ? `<div class="tasti"><a class="tasto" href="#documento/polizza-${p.k}">Apri il certificato</a></div>` : ''}${p.tel ? `<div class="tasti">${p.web ? `<a class="tasto sen" href="${p.web}" ${fuori}>Chiama via internet</a>` : ''}<a class="tasto${p.web ? '' : ' sen'}" href="tel:${p.tel}">${p.web ? 'Col telefono' : 'Chiama la centrale'}</a></div>` : ''}</section>
+  ${p.tel ? `<p class="nota">${p.nota || 'La eSIM ha solo internet: provate prima la chiamata via internet. La centrale risponde sempre.'} Il numero è ${p.telv}. Per i rimborsi, dopo: <a href="mailto:${p.mail}">${p.mail}</a></p>
   <div class="righe" style="margin-top:24px">${p.passi.map(dett).join('')}</div>` : ''}
   <h2 class="cap">Se qualcosa va storto</h2><div class="righe">${GUAI.map(dett).join('')}</div>
   <h2 class="cap">Ambasciata</h2><p class="sotto">Per un passaporto perso o rubato: prima la denuncia alla polizia, poi loro.</p>
