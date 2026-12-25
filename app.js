@@ -220,7 +220,7 @@ P.biglietti = () => `<div class="capo" ${ALTO}><h1>Biglietti</h1>${SEG ? '' : '<
   ${b.k && riserva('prenotazioni', b.k)?.codice ? codice(riserva('prenotazioni', b.k), true) : ''}
   <div class="tasti">${documento(b.k) ? `<a class="tasto sen" href="#documento/${b.id}">${b.carta || 'Apri il biglietto'}</a>` : ''}<a class="tasto${documento(b.k) ? '' : ' sen'}" href="#biglietto/${b.id}">Tutti i dettagli</a>${b.maps ? `<a class="tasto" href="${maps(b.maps, 'driving')}" ${fuori}>Portami lì</a>` : ''}</div></article>`).join('')}
   <h2 class="cap">Contanti da avere</h2><div class="righe">${CONTANTI.map(([q, n, v, id, per]) => `<a class="soldi" href="#biglietto/${id}"><span>${q}</span><h3>${n}</h3><b>${v}</b><span>${per}</span></a>`).join('')}</div>
-  <p class="nota">In baht, per tutti e tre. In tutto fino a 25.067, circa 8.360 a testa. Le auto e le gite sono a parte.</p>`;
+  <p class="nota">In baht, per tutti e tre. In tutto 22.547, circa 7.520 a testa. Le altre auto, i parchi e le gite sono a parte.</p>`;
 
 P.biglietto = id => {
   const b = BIGLIETTI.find(x => x.id === id); if (!b) return P.biglietti();

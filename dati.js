@@ -394,7 +394,7 @@ const LUOGHI = {
       ['In casa', 'Scarpe fuori. E si chiede prima di fotografare le persone.']
     ],
     quando: 'Il sentiero in tarda mattinata, le risaie dopo le 15.',
-    pratico: [['Prezzo', 'Guida 200-220 baht in tre'], ['Tempo', 'Due o tre ore di cammino, in discesa'], ['Parco', '300 baht a testa, più 30 per l’auto. Chiedete se il biglietto vale anche domani'], ['Casa e giro', 'Da Motho 3.000 baht la casa, 2.000 il giro con auto: chiedetegli cosa comprende'], ['Scarpe', 'Con la suola buona: vicino alla cascata si scivola'], ['Controllato', '19 dicembre 2026']],
+    pratico: [['Prezzo', 'Guida 200-220 baht in tre'], ['Tempo', 'Due o tre ore di cammino, in discesa'], ['Parco', '300 baht a testa, più 30 per l’auto. Chiedete se il biglietto vale anche domani'], ['Casa, auto e giro', 'Da Motho 8.400 baht in tre. Caparra già pagata, lì ne restano 5.880'], ['Scarpe', 'Con la suola buona: vicino alla cascata si scivola'], ['Controllato', '19 dicembre 2026']],
     insomma: 'Non c’è niente da vedere in particolare, ed è il bello. Sedetevi con il caffè e guardate la valle.'
   },
 
@@ -603,7 +603,7 @@ const GIORNI = [
     { t: '14:00', s: 'letto', nome: 'Pomeriggio libero', txt: 'Piscina da Chedi Home, un caffè, un massaggio.' },
     { t: '18:00', s: 'cibo', nome: 'Mercato della domenica', txt: 'Tutta la via centrale della città vecchia. Si mangia nei cortili dei templi.', maps: 'Sunday Walking Street Chiang Mai', come: 'walking' } ] },
   { n: 4, m: 'gen', g: 'Lunedì', foto: 'karen', mappa: 'inthanon', titolo: 'Tra i karen', frase: 'Cascate, bosco, caffè, e una notte in una casa di legno.', tappe: [
-    { t: '08:00', pren: 'motho', s: 'auto', nome: 'L’auto di Motho', txt: 'Vi viene a prendere da Chedi Home. Circa due ore, gli zaini vengono con voi.' },
+    { t: '08:00', pren: 'motho', s: 'auto', nome: 'L’auto di Motho', txt: 'Vi viene a prendere da Chedi Home: l’ora va fissata con lui. Circa due ore, gli zaini vengono con voi.' },
     { t: '11:00', p: 'phadok', luogo: 'karen', txt: 'Il sentiero di Pha Dok Siew con la guida, poi il villaggio e il caffè.' },
     { t: '18:30', pren: 'motho', p: 'maeklang', s: 'cibo', nome: 'Cena da Motho', txt: 'La cucina chiude alle 20, e domani ci si alza prima dell’alba.' } ] },
   { n: 5, m: 'gen', g: 'Martedì', foto: 'inthanon', mappa: 'inthanon', titolo: 'Sopra le nuvole', frase: 'L’alba sulla montagna più alta, e a pranzo la zuppa migliore del Nord.', tappe: [
@@ -682,9 +682,10 @@ const BIGLIETTI = [
     righe: [['Arrivo', 'Sabato 2, dalle 13 alle 22'], ['Partenza', 'Lunedì 4, dalle 7 alle 11'], ['Camera', 'Tripla Standard, con colazione'], ['Da pagare', 'Niente'], ['Indirizzo', '22/5 Chaiyaphum Road, Soi 1, Chang Moi, Chiang Mai 50200'], ['Telefono', '+66 53 232 126']],
     sul: [['Arrivate verso le 9', 'La camera è pronta dalle 13: lasciate gli zaini alla reception e uscite.'],
       ['Lunedì mattina', 'Motho passa a prendervi qui alle 8, e il banco fa i check-out dalle 7. Pagate gli extra la sera prima.']] },
-  { id: 'motho', g: 4, d: '4 gen', fino: '1 notte', tipo: 'Casa', da: 'Motho Homestay', chi: 'Mae Klang Luang', note: 'Casa per tre con colazione. Contanti, fino a 8.400 baht.', maps: 'Motho Homestay Mae Klang Luang', tel: '+66970163795', wa: '66970163795',
-    righe: [['Arrivo', 'Lunedì 4, vi prende alle 8'], ['Partenza', 'Martedì 5, prima dell’alba'], ['Da pagare', 'Fino a 8.400 baht in contanti: casa 3.000, giro con guida 2.000, auto 1.700 ad andare e 1.700 a tornare'], ['Prenotazione', 'Nessun numero: è confermata su WhatsApp con Nico'], ['Cucina', 'Dalle 7 alle 20'], ['Telefono', '+66 97 016 3795']],
-    sul: [['Il prezzo', 'Non è scritto se l’auto è già dentro i 2.000 del giro. Chiedeteglielo appena salite in macchina.'],
+  { id: 'motho', g: 4, d: '4 gen', fino: '1 notte', tipo: 'Casa', da: 'Motho Homestay', chi: 'Mae Klang Luang', note: 'Casa per tre con colazione, auto e giro. Lì si pagano 5.880 baht.', maps: 'Motho Homestay Mae Klang Luang', tel: '+66970163795', wa: '66970163795',
+    righe: [['Arrivo', 'Lunedì 4, vi prende a Chedi Home. Contate sulle 8, da fissare con lui'], ['Partenza', 'Martedì 5, prima dell’alba'], ['Da pagare', '5.880 baht in contanti. Il totale è 8.400, e la caparra di 2.520 è pagata'], ['Comprende', 'Casa 3.000, giro con auto e guida 2.000, auto da Chiang Mai 1.700 e ritorno 1.700'], ['Prenotazione', 'Nessun numero: è confermata su WhatsApp con Nico'], ['Cucina', 'Dalle 7 alle 20'], ['Telefono', '+66 97 016 3795']],
+    sul: [['Il giro del 5', 'Kew Mae Pan, la vetta, le due pagode, il mercato hmong e le cascate Wachirathan e Siritharn.'],
+      ['Non compresi', 'Il biglietto del parco, quello delle pagode, la cena e la guida del 4 per Pha Dok Siew.'],
       ['Il rientro', 'Il 5 vi lascia a Chiang Mai. Chiedetegli di fermarsi da Lamduan Fa Ham per pranzo, poi a Triple Palms.']] },
   { id: 'triple', g: 5, d: '5 gen', fino: '1 notte', tipo: 'Hotel', da: 'Triple Palms House', chi: 'Città vecchia, Chiang Mai', note: 'Tre letti singoli, senza colazione.', k: 'triple', booking: 1, maps: 'Triple Palms House Chiang Mai', tel: '+66898015120',
     righe: [['Arrivo', 'Martedì 5, dalle 14 a mezzanotte'], ['Partenza', 'Mercoledì 6, a qualsiasi ora'], ['Camera', 'Deluxe con letti singoli'], ['Da pagare', 'Niente sul posto: 1.714 baht li prende Booking dalla carta'], ['Indirizzo', '21 Sriphum Road, Soi 1, Si Phum, Chiang Mai 50200'], ['Telefono', '+66 89 801 5120']],
@@ -714,7 +715,7 @@ const BIGLIETTI = [
 
 /* da avere in tasca, perché lì non prendono altro */
 const CONTANTI = [
-  ['4 e 5 gennaio', 'Motho', 'fino a 8.400', 'motho', 'Casa 3.000, giro 2.000, auto fino a 3.400'],
+  ['4 e 5 gennaio', 'Motho', '5.880', 'motho', 'Saldo di casa, auto e giro'],
   ['6 gennaio', 'Keereetara', '8.235', 'keereetara', 'Saldo 7.335, parco 900'],
   ['7 gennaio', 'Nature Beach', '8.432', 'nature', 'Le quattro notti']
 ];
