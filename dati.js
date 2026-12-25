@@ -184,7 +184,7 @@ const LUOGHI = {
   },
 
   talatnoi: { segno: 'cibo',
-    nome: 'Talat Noi', sotto: 'il vecchio quartiere dei meccanici', th: 'ตลาดน้อย', zona: 'Bangkok', giorno: 30,
+    nome: 'Talat Noi', sotto: 'il vecchio quartiere dei meccanici', th: 'ตลาดน้อย', zona: 'Bangkok', foto: 'talatnoi', giorno: 30,
     maps: 'So Heng Tai Mansion Bangkok', come: 'transit',
     cosa: 'Il pezzo di Chinatown che scende al fiume: motori smontati, tempietti, murales e caffè.',
     testo: [
@@ -194,6 +194,7 @@ const LUOGHI = {
     cercalo: [
       ['So Heng Tai', 'Una casa cinese a corte dell’Ottocento, dove vivono ancora i discendenti di chi la costruì: un esattore delle tasse sui nidi di rondine. In mezzo al cortile c’è una piscina, perché ci fanno scuola di sub.'],
       ['Le botteghe dei motori', 'Pezzi di camion neri di grasso, accanto a un altarino rosso con l’incenso acceso.'],
+      ['La vecchia Fiat', 'È quella della foto, scattata nel 2020: arrugginita in un vicolo, con le piante che le crescono attorno.'],
       ['Rong Kueak', 'Un piccolo santuario hakka sulla riva del fiume. La lapide è del 1889.'],
       ['Chow Sue Kong', 'Il santuario degli hokkien, del 1804. Chiude alle 16.'],
       ['Una chiesa gotica', 'La chiesa del Rosario, con la facciata verso il fiume. Nei giorni feriali apre solo dalle 16:30: basta da fuori.']
@@ -209,11 +210,12 @@ const LUOGHI = {
     ],
     quando: 'Dalle 11 alle 13:30, con il pranzo in zona. I caffè chiudono presto.',
     pratico: [['Prezzo', 'Gratis. So Heng Tai 50 baht'], ['Tempo', 'Due ore e mezza, col pranzo'], ['Dall’hotel', 'Metropolitana da Sam Yot a Hua Lamphong, due fermate, poi un quarto d’ora a piedi. In Grab è più semplice'], ['Controllato', '25 dicembre 2026']],
+    credito: ['Foto di Phoebus 28, CC BY-SA 4.0, ridotta', 'https://commons.wikimedia.org/wiki/File:%E0%B8%A3%E0%B8%96%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%99%E0%B9%89%E0%B8%AD%E0%B8%A2.jpg'],
     insomma: 'Tra le tre idee del 30 è quella con più carattere. Se ne fate una sola, questa.'
   },
 
   watsaket: { segno: 'tempio',
-    nome: 'Wat Saket', sotto: 'il Monte d’Oro', th: 'วัดสระเกศ', zona: 'Bangkok', giorno: 30,
+    nome: 'Wat Saket', sotto: 'il Monte d’Oro', th: 'วัดสระเกศ', zona: 'Bangkok', foto: 'watsaket', giorno: 30,
     maps: 'Wat Saket Golden Mount Bangkok', come: 'walking',
     cosa: 'Un tempio in cima a una collina finta, con la città vecchia tutta sotto.',
     testo: [
@@ -232,6 +234,7 @@ const LUOGHI = {
     ],
     quando: 'Verso le 16: la luce è già bassa, e si torna in hotel in tempo per la Muay Thai.',
     pratico: [['Prezzo', '100 baht a testa, contanti'], ['Tempo', 'Un’ora'], ['Orari', '7-19, tutti i giorni'], ['Dall’hotel', 'Un quarto d’ora a piedi'], ['Controllato', '25 dicembre 2026']],
+    credito: ['Foto di กสิณธร ราชโอรส, CC BY-SA 4.0, ridotta', 'https://commons.wikimedia.org/wiki/File:(2019)_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%81%E0%B8%A8%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3_%E0%B9%80%E0%B8%82%E0%B8%95%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%9A%E0%B8%A8%E0%B8%B1%E0%B8%95%E0%B8%A3%E0%B8%B9%E0%B8%9E%E0%B9%88%E0%B8%B2%E0%B8%A2_%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3_(15).jpg'],
     insomma: 'Un’ora sola, vicino a casa, e capite com’è fatta la città.'
   },
 

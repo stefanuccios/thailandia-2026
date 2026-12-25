@@ -31,7 +31,7 @@ const ora = t => t.replace(/^0/, '');
 const thai = n => String(n).replace(/\d/g, d => '๐๑๒๓๔๕๖๗๘๙'[d]);
 
 const foto = (n, alt = '', pigra = true) => `<img src="foto/${n}.webp" alt="${esc(alt)}"${pigra ? ' loading="lazy"' : ''} decoding="async">`;
-const ORIZ = ['muay', 'khaosan-2', 'treno', 'suthep', 'lanterne', 'inthanon', 'pagode', 'sok', 'sok-nebbia', 'sok-case', 'barca', 'tramonto', 'mare', 'riva', 'karen', 'khaosoi'];
+const ORIZ = ['muay', 'khaosan-2', 'treno', 'suthep', 'lanterne', 'inthanon', 'pagode', 'sok', 'sok-nebbia', 'sok-case', 'barca', 'tramonto', 'mare', 'riva', 'karen', 'khaosoi', 'talatnoi'];
 const figura = ([n, dove, txt], alt) => dove === 'p'
   ? `<figure class="p${ORIZ.includes(n) ? ' oriz' : ''}">${foto(n, alt)}</figure>`
   : `<figure class="${dove}"><div class="ph">${foto(n, alt)}</div><figcaption>${esc(txt)}</figcaption></figure>`;
@@ -182,6 +182,7 @@ P.luogo = k => {
   ${L.sapere ? `<div class="testo"><p>${esc(L.sapere)}</p></div>` : ''}${fig(1)}
   ${L.attenti ? `<h2 class="cap">Occhio a</h2><div class="righe">${L.attenti.map(dett).join('')}</div>` : ''}${fig(2)}
   ${L.link ? `<p class="nota"><a class="filo" href="${L.link[1]}" ${fuori}>${esc(L.link[0])}</a></p>` : ''}
+  ${L.credito ? `<p class="nota"><a class="filo" href="${L.credito[1]}" ${fuori}>${esc(L.credito[0])}</a></p>` : ''}
   ${L.insomma ? `<p class="insomma">${esc(L.insomma)}</p>` : ''}`;
 };
 
