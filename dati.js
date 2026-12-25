@@ -183,33 +183,56 @@ const LUOGHI = {
     insomma: 'Cena vera lontano da Khao San, birra a Rambuttri, e mezzanotte nella confusione. Alle due siete a letto.'
   },
 
-  erawan: { segno: 'acqua',
-    nome: 'Cascate di Erawan', sotto: 'sette livelli nella foresta', th: 'น้ำตกเอราวัณ', zona: 'Bangkok', foto: 'erawan', giorno: 30,
-    maps: 'Erawan National Park', come: 'driving',
-    cosa: 'Sette livelli di piscine turchesi nella foresta, a tre ore da Bangkok.',
+  talatnoi: { segno: 'cibo',
+    nome: 'Talat Noi', sotto: 'il vecchio quartiere dei meccanici', th: 'ตลาดน้อย', zona: 'Bangkok', giorno: 30,
+    maps: 'So Heng Tai Mansion Bangkok', come: 'transit',
+    cosa: 'Il pezzo di Chinatown che scende al fiume: motori smontati, tempietti, murales e caffè.',
     testo: [
-      'L’acqua è carica di calcare: per questo è turchese, e per questo le rocce sembrano cera colata. Il calcare si deposita su tutto, radici e foglie comprese, e anno dopo anno costruisce i bordi delle piscine. Si sale a piedi da una all’altra, e dove è permesso ci si fa il bagno.',
-      'I primi tre livelli sono una passeggiata, con le famiglie e le scimmie. Dal quarto comincia il bosco vero: scalette, radici, ponticelli. Più si sale e meno gente c’è.',
-      'Quest’anno c’è una cosa da sapere. A fine settembre un’alluvione ha chiuso il parco, con una frana al livello 3 e la roccia incrinata al 2. Ha riaperto in ottobre, e a novembre il parco era di nuovo aperto ai visitatori. Se tutti e sette i livelli siano accessibili, però, non l’ha scritto nessuno.'
+      'Talat Noi vuol dire “piccolo mercato”. È un quartiere cinese di magazzini sul fiume, dove si sono fermati hokkien e hakka, due popoli del sud della Cina. Poi sono arrivati i meccanici: nei vicoli ci sono ancora botteghe piene di motori, ingranaggi e assali impilati fino al soffitto.',
+      'Dal 2016 ci sono anche i murales, dipinti per un festival di arte di strada, e nei vecchi magazzini hanno aperto i caffè. Non c’è un monumento da spuntare: si gira a caso, e il bello è quello.'
     ],
     cercalo: [
-      ['I pesci che mordono', 'Nelle piscine vivono pesci grandi come una mano che mangiano la pelle morta dei piedi. Non fanno male, ma la prima volta si urla. Se vi muovete, smettono.'],
-      ['Lo scivolo', 'Al livello 4 due massi rotondi e lisci come uova. Si sale da dietro e si viene giù in acqua.'],
-      ['La tenda d’acqua', 'Al livello 2 la cascata cade davanti a una rientranza: ci si può infilare dietro.'],
-      ['Gli alberi vestiti', 'Vedrete tronchi fasciati con stoffa e abiti da donna. Ci vive uno spirito, e gli si regalano vestiti.'],
-      ['L’elefante', 'Erawan è l’elefante a tre teste del dio Indra, quello del Wat Arun. La settima cascata gli somiglierebbe: giudicate voi.']
+      ['So Heng Tai', 'Una casa cinese a corte dell’Ottocento, dove vivono ancora i discendenti di chi la costruì: un esattore delle tasse sui nidi di rondine. In mezzo al cortile c’è una piscina, perché ci fanno scuola di sub.'],
+      ['Le botteghe dei motori', 'Pezzi di camion neri di grasso, accanto a un altarino rosso con l’incenso acceso.'],
+      ['Rong Kueak', 'Un piccolo santuario hakka sulla riva del fiume. La lapide è del 1889.'],
+      ['Chow Sue Kong', 'Il santuario degli hokkien, del 1804. Chiude alle 16.'],
+      ['Una chiesa gotica', 'La chiesa del Rosario, con la facciata verso il fiume. Nei giorni feriali apre solo dalle 16:30: basta da fuori.']
     ],
-    numero: ['7', 'I livelli, su un chilometro e mezzo di salita'],
+    mangiare: [
+      ['Hong Sieng Kong', '', 'Caffè e piatti in vecchi magazzini sul fiume.', 'Soi Wanit 2, 10-20', 'Hong Sieng Kong Bangkok'],
+      ['Mother Roaster', '', 'Caffè filtro in cima a una scala stretta, sopra un deposito di ricambi.', 'Charoen Krung 22, 9:30-17:30', 'Mother Roaster Talat Noi']
+    ],
+    mangiareNota: 'Per un pranzo thailandese, su Maps cercate i noodles aperti intorno a Charoen Krung: Chinatown è attaccata.',
     attenti: [
-      ['Chiamate prima di fissare l’auto', 'Parco di Erawan, 034 574 222 dall’Italia con +66 davanti e senza lo zero. Due domande: quali livelli sono aperti, e se si può fare il bagno.'],
-      ['Prima i livelli alti', 'Salite subito e fate il bagno scendendo: dalle 11 i primi tre sono pieni, e verso le 15 cominciano a far scendere chi è in alto.'],
-      ['Cibo', 'Oltre il livello 2 non si porta, e le scimmie rubano. Le bottiglie si registrano con 20 baht di cauzione: vi tornano se riportate la bottiglia.'],
-      ['Scarpe', 'L’ultimo tratto è di sassi e radici bagnate: niente infradito. Costume sotto i vestiti.'],
-      ['Giubbotto', 'In acqua può essere obbligatorio. Si affitta sul posto per poche decine di baht.']
+      ['Sono case e officine', 'Si lavora davvero: per fotografare le persone, prima un cenno.'],
+      ['So Heng Tai', 'È una casa privata. Si entra pagando una cinquantina di baht o prendendo da bere.']
     ],
-    quando: 'Dentro per le 9. Tra le 8 e le 10 ci siete voi e pochi altri.',
-    pratico: [['Orari', '8-16:30, ultimo ingresso 15:30'], ['Prezzo', '300 baht a testa, più 30 per l’auto'], ['Tempo', 'Tre o quattro ore'], ['Partenza', 'Alle 6 dall’hotel con l’autista'], ['Se è chiuso', 'Stessa strada e stesso autista: ponte sul fiume Kwai e Hellfire Pass, il taglio nella roccia scavato a mano dai prigionieri di guerra'], ['Controllato', '19 dicembre 2026. Le notizie sul parco più recenti che ho trovato sono di novembre.']],
-    insomma: 'Se i livelli sono aperti e si nuota, vale sei ore di macchina. Se si può solo guardare fino al terzo, no: passate al piano di riserva.'
+    quando: 'Dalle 11 alle 13:30, con il pranzo in zona. I caffè chiudono presto.',
+    pratico: [['Prezzo', 'Gratis. So Heng Tai 50 baht'], ['Tempo', 'Due ore e mezza, col pranzo'], ['Dall’hotel', 'Metropolitana da Sam Yot a Hua Lamphong, due fermate, poi un quarto d’ora a piedi. In Grab è più semplice'], ['Controllato', '25 dicembre 2026']],
+    insomma: 'Tra le tre idee del 30 è quella con più carattere. Se ne fate una sola, questa.'
+  },
+
+  watsaket: { segno: 'tempio',
+    nome: 'Wat Saket', sotto: 'il Monte d’Oro', th: 'วัดสระเกศ', zona: 'Bangkok', giorno: 30,
+    maps: 'Wat Saket Golden Mount Bangkok', come: 'walking',
+    cosa: 'Un tempio in cima a una collina finta, con la città vecchia tutta sotto.',
+    testo: [
+      'Bangkok è piatta, e questa collina è nata da un errore. Nell’Ottocento il re Rama III fece costruire qui una torre enorme, ma il terreno molle non la resse e crollò. Rimase una montagna di mattoni e fango, ci crebbero gli alberi, e i re successivi ci misero in cima la cupola d’oro che si vede oggi.',
+      'Prima era un posto cupo. Nelle epidemie di colera i morti della città finivano qui, così tanti che gli avvoltoi di Wat Saket erano diventati famosi. Oggi si sale all’ombra, tra cascatelle e campane.'
+    ],
+    cercalo: [
+      ['Gli avvoltoi', 'All’inizio della salita, tra le piante, ci sono le statue che ricordano quella storia.'],
+      ['Le campane', 'Una fila lungo la scala: si suonano salendo, porta bene.'],
+      ['La vista', 'In cima, sulla terrazza: i tetti della città vecchia da una parte, i grattacieli dall’altra.']
+    ],
+    numero: ['320', 'I gradini, bassi e a spirale. C’è chi ne conta 344'],
+    attenti: [
+      ['Spalle e ginocchia', 'È un tempio: maglietta e pantaloni sotto il ginocchio.'],
+      ['Non troppo tardi', 'L’orario dice 19, ma c’è chi racconta di essere stato fatto scendere dalle 17:30.']
+    ],
+    quando: 'Verso le 16: la luce è già bassa, e si torna in hotel in tempo per la Muay Thai.',
+    pratico: [['Prezzo', '100 baht a testa, contanti'], ['Tempo', 'Un’ora'], ['Orari', '7-19, tutti i giorni'], ['Dall’hotel', 'Un quarto d’ora a piedi'], ['Controllato', '25 dicembre 2026']],
+    insomma: 'Un’ora sola, vicino a casa, e capite com’è fatta la città.'
   },
 
   muay: { segno: 'guanto',
@@ -234,7 +257,7 @@ const LUOGHI = {
       ['Biglietti', 'Li avete già. Fuori c’è chi offre posti “speciali”: tirate dritto.'],
       ['Il vostro posto', 'Terza classe, settore 11: in alto, tra i tifosi e chi scommette. Non c’è numero, quindi chi arriva prima sceglie.'],
       ['Scommesse', 'Guardatele e basta.'],
-      ['Stanchezza', 'Arrivate da dodici ore di giornata. Se a Erawan avete fatto tardi, gli ultimi quattro incontri bastano.']
+      ['Stanchezza', 'Se la sera prima avete fatto tardi, gli ultimi quattro incontri bastano.']
     ],
     quando: 'Si comincia alle 18 e si finisce alle 21:30. I più forti sono a metà serata, ma il posto è libero: meglio esserci per l’inizio.',
     pren: 'muay', pratico: [['Biglietti', 'Già pagati, 900 baht a testa'], ['Orario', 'Dalle 18 alle 21:30'], ['Da mangiare', 'Dentro lo stadio'], ['Dall’hotel', 'Dieci minuti di taxi'], ['Controllato', '20 dicembre 2026, sui vostri biglietti']],
@@ -562,7 +585,7 @@ const GIORNI = [
     { t: '18:10', pren: 'tdac', mappa: 'volo', p: 'bkk', s: 'aereo', nome: 'Bangkok, Suvarnabhumi', txt: 'Al controllo mostrate passaporto e TDAC, la carta d’arrivo. Dopo prelevate un po’ di baht. Poi taxi dalla fila ufficiale al piano 1, oppure Grab.', maps: 'Suvarnabhumi Airport' },
     { t: '20:00', pren: 'siri', p: 'siri2', s: 'letto', nome: 'Siri Oriental', txt: 'L’hotel, a Banglamphu. Quattro notti con colazione.', maps: 'Siri Oriental Bangkok 120 Bunsiri Road', come: 'driving', foto: ['khaosan-2', 'd', 'Khao San è a otto minuti a piedi.'] },
     { t: '21:00', p: 'rambuttri', s: 'cibo', nome: 'Cena sotto casa', txt: 'Soi Rambuttri e Phra Athit: banchi di noodles e bar sotto gli alberi. Poi a letto, domani si comincia presto.', maps: 'Soi Rambuttri Bangkok', come: 'walking' } ] },
-  { n: 29, m: 'dic', g: 'Martedì', foto: 'arun-notte', mappa: 'templi', titolo: 'I templi', frase: 'Tre templi sul fiume, un massaggio, e la sera si mangia in piedi a Chinatown.', tappe: [
+  { n: 29, m: 'dic', g: 'Martedì', foto: 'arun-notte', mappa: 'templi', titolo: 'I templi', frase: 'Tre templi sul fiume, un massaggio, la cena in piedi a Chinatown. E se ne avete ancora, si balla.', tappe: [
     { t: '08:00', p: 'siri2', s: 'letto', nome: 'Si va a piedi', txt: 'Un quarto d’ora dall’hotel, lungo il grande prato di Sanam Luang. Pantaloni lunghi.', maps: 'Grand Palace Bangkok', come: 'walking' },
     { t: '08:30', p: 'palazzo', luogo: 'palazzo', txt: 'Appena aprono. Si comincia dal tempio, poi i cortili del palazzo.', foto: ['guardiano', 'd', 'Dodici di questi, alti cinque metri, fanno la guardia alle porte.'] },
     { t: '11:00', p: 'watpho', luogo: 'watpho', txt: 'Il Buddha lungo 46 metri. Prendete subito il numero per il massaggio.', foto: ['watpho', 'p', ''] },
@@ -570,13 +593,15 @@ const GIORNI = [
     { t: '16:15', p: 'thatien', s: 'barca', nome: 'Il traghetto', txt: 'Dal molo di Tha Tien, 5 baht. Attraversa in tre minuti.', maps: 'Tha Tien Pier', come: 'walking' },
     { t: '16:30', p: 'arun', luogo: 'arun', txt: 'La torre di piatti rotti. Alle 17:30 si torna sull’altra riva.' },
     { t: '18:00', p: 'thatien', s: 'mare', nome: 'Il tramonto, da questa parte', txt: 'Il sole scende dietro il Wat Arun: la vista è da Tha Tien, sul lungofiume o da un bar sui tetti.', maps: 'Tha Tien Bangkok riverside', come: 'walking', foto: ['arun', 'p', ''] },
-    { t: '19:00', p: 'mangkon', luogo: 'yaowarat', txt: 'Due fermate di metropolitana, da Sanam Chai a Wat Mangkon. Si mangia un piatto per banco. Per tornare, taxi o Grab: un quarto d’ora.', foto: ['cuoco', 'd', 'Fiamma viva, un piatto ogni due minuti.'] } ] },
-  { n: 30, m: 'dic', g: 'Mercoledì', foto: 'erawan', mappa: 'erawan', titolo: 'Erawan', frase: 'Sveglia presto, bagno nelle cascate, e la sera i pugni.', vista: { paese: [190, 210] }, tappe: [
-    { t: '06:00', mappa: 'paese', da: 'siri2', p: 'erawan', s: 'auto', nome: 'Si parte con l’autista', txt: 'Tre ore di strada: si dorme in macchina. Costume sotto i vestiti e scarpe che si possono bagnare.', chiama: ['Chiama il parco', '+6634574222'] },
-    { t: '09:00', p: 'erawan', luogo: 'erawan', txt: 'Subito in alto, poi si scende di piscina in piscina.' },
-    { t: '13:00', s: 'cibo', nome: 'Pranzo e rientro', txt: 'Ai banchi fuori dal parco. In macchina entro le 13:45: sono tre ore, e alle 18 cominciano gli incontri.' },
-    { t: '17:00', mappa: 'banglamphu', p: 'siri2', s: 'letto', nome: 'In hotel', txt: 'Doccia e cambio. Si riparte alle 17:40: da mangiare c’è dentro lo stadio.' },
-    { t: '18:00', pren: 'muay', mappa: 'banglamphu', luogo: 'muay', txt: 'Dieci minuti di taxi dall’hotel. Settore 11, posto libero: chi arriva prima sceglie. Se fate tardi non è grave, i più forti sono a metà serata.', foto: ['muay', 'p', ''] } ] },
+    { t: '19:00', p: 'mangkon', luogo: 'yaowarat', txt: 'Due fermate di metropolitana, da Sanam Chai a Wat Mangkon. Si mangia un piatto per banco. Per tornare, taxi o Grab: un quarto d’ora.', foto: ['cuoco', 'd', 'Fiamma viva, un piatto ogni due minuti.'] },
+    { t: '22:30', s: 'festa', nome: 'Underground Circuit, se vi va', txt: 'Facoltativa: si decide sul posto. Una serata sola al DUAL, club sotterraneo di Silom, dalle 21 fino a tardi: 700 baht, dai 20 anni. Prima si passa in hotel per doccia e cambio. Con voi il passaporto originale, e si torna in Grab.', maps: 'Trinity Complex Silom Bangkok', come: 'driving', link: ['Biglietti', 'https://megatix.in.th/events/sinland-rgb-bkk-underground-circuit'] } ] },
+  { n: 30, m: 'dic', g: 'Mercoledì', foto: 'muay', mappa: 'scelta', titolo: 'A scelta', frase: 'Si dorme. Poi tre idee, da scegliere al momento, e alle 18 la Muay Thai.', tappe: [
+    { t: '10:30', p: 'siri2', s: 'letto', nome: 'Si sceglie', txt: 'A colazione: ce ne stanno bene due. La coppia più bella è Talat Noi e Wat Saket. Se serve lo zainetto, MBK al posto di Talat Noi. Quella che resta fuori si recupera domani dopo i canali.' },
+    { t: '11:00', p: 'talatnoi', luogo: 'talatnoi', txt: 'Prima idea: vicoli, officine, murales e pranzo nel vecchio quartiere cinese sul fiume.' },
+    { t: '14:00', s: 'auto', nome: 'MBK, i negozi', txt: 'Seconda idea: otto piani di negozi con l’aria condizionata, per lo zainetto e le cose che mancano. Aperto 10-22. Poi al molo di Hua Chang, dieci minuti a piedi, si prende il battello sul canale: 15-25 baht, si scende al capolinea Phanfa, sotto il Wat Saket.', maps: 'MBK Center Bangkok', come: 'transit' },
+    { t: '16:00', p: 'watsaket', luogo: 'watsaket', txt: 'Terza idea: si sale sul Monte d’Oro e si vede la città dall’alto. Un’ora, poi a piedi in hotel.' },
+    { t: '17:10', p: 'siri2', s: 'letto', nome: 'In hotel', txt: 'Doccia e cambio. Si riparte alle 17:40: da mangiare c’è dentro lo stadio.' },
+    { t: '18:00', pren: 'muay', p: 'rajadamnern', luogo: 'muay', txt: 'Dieci minuti di taxi dall’hotel. Settore 11, posto libero: chi arriva prima sceglie. I più forti sono a metà serata.' } ] },
   { n: 31, m: 'dic', g: 'Giovedì', foto: 'khaosan', mappa: 'banglamphu', titolo: 'Capodanno', frase: 'Un giorno lento, perché la notte sarà lunga.', tappe: [
     { t: '10:00', p: 'thachang', luogo: 'thonburi', txt: 'Barca a coda lunga tra le case sull’acqua.', foto: ['canale', 'd', 'Il motore è quello di un camion.'] },
     { t: '15:00', p: 'siri2', s: 'letto', nome: 'Massaggio e niente altro', txt: 'Vicino all’hotel ce n’è uno ogni cinquanta metri.', cerca: 'thai massage near Bunsiri Road Bangkok' },

@@ -41,7 +41,7 @@ const dove = (t, L) => {
   const q = t.maps || (L && L.maps), come = t.come || (L && L.come);
   return t.cerca ? [maps(t.cerca), 'Cerca su Maps'] : q ? [maps(q, come), come || /^https/.test(q) ? 'Portami lì' : 'Vedi su Maps'] : null;
 };
-const tastoChiama = (t, cls) => t.chiama ? `<a class="${cls}" href="tel:${t.chiama[1]}">${t.chiama[0]}</a>` : '';
+const tastoChiama = (t, cls) => (t.link ? `<a class="${cls}" href="${t.link[1]}" ${fuori}>${t.link[0]}</a>` : '') + (t.chiama ? `<a class="${cls}" href="tel:${t.chiama[1]}">${t.chiama[0]}</a>` : '');
 const tasti = (t, L) => {
   const d = dove(t, L);
   return d || t.chiama || t.pren ? `<div class="tasti">${d ? `<a class="tasto sen" href="${d[0]}" ${fuori}>${d[1]}</a>` : ''}${t.pren ? `<a class="tasto" href="#biglietto/${t.pren}">${t.pren === 'tdac' ? 'Il TDAC' : 'Prenotazione'}</a>` : ''}${tastoChiama(t, 'tasto')}</div>` : '';
@@ -90,7 +90,7 @@ const nomeT = t => t.luogo ? LUOGHI[t.luogo].nome : t.nome;
 const inCorso = g => { const q = adesso(g.tz); if (q.data !== iso(g)) return null; let k = -1; g.tappe.forEach((t, j) => { if ((t.bk || t.t) <= q.ora) k = j }); return k };
 /* la mappa segue la tappa: i viaggi lunghi si vedono sulla carta del paese o del volo */
 const mappaDi = (g, t) => t.mappa || g.mappa;
-const CITTA = { mxp: 'Malpensa', del: 'Delhi', bkk: 'Bangkok', siri2: 'Bangkok', cnx: 'Chiang Mai', chediluang: 'Chiang Mai', urt: 'Surat Thani', 'staz-ayu': 'Ayutthaya', diga: 'Il lago', krabi: 'Krabi', nature: 'Koh Lanta', erawan: 'Erawan' };
+const CITTA = { mxp: 'Malpensa', del: 'Delhi', bkk: 'Bangkok', siri2: 'Bangkok', cnx: 'Chiang Mai', chediluang: 'Chiang Mai', urt: 'Surat Thani', 'staz-ayu': 'Ayutthaya', diga: 'Il lago', krabi: 'Krabi', nature: 'Koh Lanta' };
 const nomeP = (g, t) => /^(paese|volo)$/.test(mappaDi(g, t)) && CITTA[t.p] || nomeT(t);
 function cartaDi(g) {
   const att = g.tappe[tp], n = mappaDi(g, att), T = g.tappe.filter(t => t.p && mappaDi(g, t) === n), visti = {};
@@ -148,7 +148,7 @@ P.oggi = () => {
 };
 
 const dett = x => `<section class="dett"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>${x[2] ? `<a class="filo" href="${x[2]}">${x[3]}</a>` : ''}</section>`;
-const voce = ([k, L]) => `<a class="voce" href="#luogo/${k}" data-q="${esc([L.nome, L.sotto, L.cosa, ...(L.mangiare || []).map(m => m[0] + ' ' + m[2])].join(' ').toLowerCase())}"><div><h3>${esc(L.nome)}</h3><p>${esc(L.cosa)}</p></div><div class="ph">${foto(L.foto)}</div></a>`;
+const voce = ([k, L]) => `<a class="voce${L.foto ? '' : ' senza'}" href="#luogo/${k}" data-q="${esc([L.nome, L.sotto, L.cosa, ...(L.mangiare || []).map(m => m[0] + ' ' + m[2])].join(' ').toLowerCase())}"><div><h3>${esc(L.nome)}</h3><p>${esc(L.cosa)}</p></div>${L.foto ? `<div class="ph">${foto(L.foto)}</div>` : ''}</a>`;
 P.luoghi = () => {
   const z = [...new Set(Object.values(LUOGHI).map(l => l.zona))], T = (p, s, nome, n) => ({ p, s, nome, fisso: 1, href: '#giorno/' + n });
   return `<div class="capo" ${ALTO}><h1>Luoghi</h1><label class="campo"><span>Cerca un posto o un piatto</span><input class="cerca" type="search" placeholder=" " autocomplete="off"></label></div>
@@ -173,7 +173,7 @@ P.luogo = k => {
   const f = L.foto2 || [], lato = ['d', 's', 'd'], fig = i => f[i] ? figura([f[i][0], lato[i], f[i][1]], L.nome) : '';
   const pr = [...(L.quando ? [['Quando', L.quando]] : []), ...(L.pratico || [])];
   return `<div class="nero"><a href="#giorno/${L.giorno}">Torna al ${L.giorno} ${L.giorno > 20 ? 'dicembre' : 'gennaio'}</a><h2 class="samut" lang="th">${L.th}</h2></div>
-  <div class="alta">${foto(L.foto, L.nome, false)}</div><div class="titolo"><h1>${esc(L.nome)}</h1><p>${esc(L.cosa)}</p></div>
+  ${L.foto ? `<div class="alta">${foto(L.foto, L.nome, false)}</div>` : ''}<div class="titolo"><h1>${esc(L.nome)}</h1><p>${esc(L.cosa)}</p></div>
   <section class="scheda">${pr.length ? `<dl class="celle quadretti prime">${celle(pr)}</dl>` : ''}${tasti({ pren: L.pren }, L)}</section>
   <div class="testo">${L.testo.map(t => `<p>${esc(t)}</p>`).join('')}</div>${fig(0)}
   ${L.cercalo ? `<h2 class="cap">Cercate questo</h2><div class="righe">${L.cercalo.map(cerco).join('')}</div>` : ''}
