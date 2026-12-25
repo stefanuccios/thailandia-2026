@@ -559,7 +559,7 @@ const GIORNI = [
   { n: 28, m: 'dic', g: 'Lunedì', foto: 'notte-bangkok', mappa: 'banglamphu', titolo: 'Bangkok', frase: 'Si cambia aereo a Delhi, e la sera il primo piatto di noodles a Bangkok.', tappe: [
     { t: '10:25', bk: '11:55', mappa: 'volo', p: 'del', s: 'aereo', nome: 'Delhi, si cambia aereo', txt: 'Ora indiana. Avete 1 ora e 55, sempre al terminal 3: seguite “International transfers”, passate il controllo di sicurezza e andate al gate.' },
     { t: '12:20', bk: '13:50', pren: 'ai2332', mappa: 'volo', da: 'del', p: 'bkk', s: 'aereo', nome: 'Air India 2332 per Bangkok', txt: 'Ora indiana. Quattro ore e 20 di volo, si atterra alle 18:10. A Bangkok è un’ora e mezza più tardi.' },
-    { t: '18:10', mappa: 'volo', p: 'bkk', s: 'aereo', nome: 'Bangkok, Suvarnabhumi', txt: 'Dopo i passaporti prelevate un po’ di baht. Poi taxi dalla fila ufficiale al piano 1, oppure Grab.', maps: 'Suvarnabhumi Airport' },
+    { t: '18:10', pren: 'tdac', mappa: 'volo', p: 'bkk', s: 'aereo', nome: 'Bangkok, Suvarnabhumi', txt: 'Al controllo mostrate passaporto e TDAC, la carta d’arrivo. Dopo prelevate un po’ di baht. Poi taxi dalla fila ufficiale al piano 1, oppure Grab.', maps: 'Suvarnabhumi Airport' },
     { t: '20:00', pren: 'siri', p: 'siri2', s: 'letto', nome: 'Siri Oriental', txt: 'L’hotel, a Banglamphu. Quattro notti con colazione.', maps: 'Siri Oriental Bangkok 120 Bunsiri Road', come: 'driving', foto: ['khaosan-2', 'd', 'Khao San è a otto minuti a piedi.'] },
     { t: '21:00', p: 'rambuttri', s: 'cibo', nome: 'Cena sotto casa', txt: 'Soi Rambuttri e Phra Athit: banchi di noodles e bar sotto gli alberi. Poi a letto, domani si comincia presto.', maps: 'Soi Rambuttri Bangkok', come: 'walking' } ] },
   { n: 29, m: 'dic', g: 'Martedì', foto: 'arun-notte', mappa: 'templi', titolo: 'I templi', frase: 'Tre templi sul fiume, un massaggio, e la sera si mangia in piedi a Chinatown.', tappe: [
@@ -662,6 +662,9 @@ const BIGLIETTI = [
     righe: [['Terminal', '3, lo stesso dove arrivate'], ['Durata', '4 ore e 20'], ['Posti', 'Edoardo 26B, Nico 28E, Stefano 27B'], ['Arrivo', 'Suvarnabhumi']],
     sul: [['Appena scesi', 'Seguite “International transfers”. C’è un controllo di sicurezza: prima quello, poi il resto.'],
       ['Se le valigie non arrivano', 'Prima di uscire dalla sala, al banco dei bagagli smarriti: fatevi dare il foglio con il numero di pratica e lasciate l’indirizzo dell’hotel.']] },
+  { id: 'tdac', carta: 'Apri il TDAC', avviso: 'Uno a testa, insieme al passaporto.', g: 28, d: '28 dic', tipo: 'Ingresso', da: 'TDAC, la carta d’arrivo', chi: 'Già compilata, per tutti e tre', note: 'Si mostra col passaporto al controllo di Bangkok.', k: 'tdac',
+    righe: [['Arrivo', 'Lunedì 28 dicembre'], ['Da pagare', 'Niente']],
+    sul: [['Se c’è un dato da cambiare', 'Si corregge gratis dal sito, prima di entrare in Thailandia: servono il numero della carta e la data di nascita.', 'https://tdac.immigration.go.th/arrival-card/', 'Apri il sito']] },
   { id: 'siri', g: 28, d: '28 dic', fino: '4 notti', tipo: 'Hotel', da: 'Siri Oriental', chi: 'Banglamphu, Bangkok', note: 'Tripla con colazione, già pagata.', k: 'siri', booking: 1, maps: 'Siri Oriental Bangkok 120 Bunsiri Road', tel: '+6626222935',
     righe: [['Arrivo', 'Lunedì 28, dalle 14'], ['Partenza', 'Venerdì 1, entro le 12'], ['Camera', 'Tripla Deluxe, con colazione'], ['Da pagare', 'Niente'], ['Indirizzo', '120 Bunsiri Road, San Chao Pho Suea, Phra Nakhon, Bangkok 10200'], ['Telefono', '+66 2 622 2935']],
     sul: [['Per il taxi', 'Nell’app cercate l’indirizzo, non il nome: fino a poco fa si chiamava The Warehouse.'],

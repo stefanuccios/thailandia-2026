@@ -44,7 +44,7 @@ const dove = (t, L) => {
 const tastoChiama = (t, cls) => t.chiama ? `<a class="${cls}" href="tel:${t.chiama[1]}">${t.chiama[0]}</a>` : '';
 const tasti = (t, L) => {
   const d = dove(t, L);
-  return d || t.chiama || t.pren ? `<div class="tasti">${d ? `<a class="tasto sen" href="${d[0]}" ${fuori}>${d[1]}</a>` : ''}${t.pren ? `<a class="tasto" href="#biglietto/${t.pren}">Prenotazione</a>` : ''}${tastoChiama(t, 'tasto')}</div>` : '';
+  return d || t.chiama || t.pren ? `<div class="tasti">${d ? `<a class="tasto sen" href="${d[0]}" ${fuori}>${d[1]}</a>` : ''}${t.pren ? `<a class="tasto" href="#biglietto/${t.pren}">${t.pren === 'tdac' ? 'Il TDAC' : 'Prenotazione'}</a>` : ''}${tastoChiama(t, 'tasto')}</div>` : '';
 };
 const bottoneTema = () => `<button data-tema>${scuro() ? 'Carta chiara' : 'Carta nera'}</button>`;
 const striscia = att => `<nav class="pieghe" aria-label="Giorni">${GIORNI.map(g => `<a href="#giorno/${g.n}" aria-label="${g.g} ${g.n} ${mese(g)}"${att === g.n ? ' aria-current="page"' : ''}>${g.n}<span class="samut" lang="th" aria-hidden="true">${thai(g.n)}</span></a>`).join('')}</nav>`;
@@ -134,7 +134,7 @@ P.giorno = n => {
   const riga = (t, j) => {
     const L = t.luogo && LUOGHI[t.luogo], nm = nomeT(t), d = dove(t, L);
     return `<section class="tappa${k !== null && j < k ? ' passata' : ''}"><time>${ora(t.t)}</time><div><h3>${L ? `<a href="#luogo/${t.luogo}">${esc(nm)}</a>` : esc(nm)}</h3><p>${esc(t.txt)}</p>
-    ${d || t.chiama || t.pren ? `<div class="link">${d ? `<a class="filo" href="${d[0]}" ${fuori}>${d[1]}</a>` : ''}${t.pren ? `<a class="filo" href="#biglietto/${t.pren}">Prenotazione</a>` : ''}${tastoChiama(t, 'filo')}</div>` : ''}</div></section>${t.foto ? `<div class="lastra">${figura(t.foto, nm)}</div>` : ''}`;
+    ${d || t.chiama || t.pren ? `<div class="link">${d ? `<a class="filo" href="${d[0]}" ${fuori}>${d[1]}</a>` : ''}${t.pren ? `<a class="filo" href="#biglietto/${t.pren}">${t.pren === 'tdac' ? 'Il TDAC' : 'Prenotazione'}</a>` : ''}${tastoChiama(t, 'filo')}</div>` : ''}</div></section>${t.foto ? `<div class="lastra">${figura(t.foto, nm)}</div>` : ''}`;
   };
   return `${striscia(g.n)}<div class="capo"><div class="su"><span>${g.g} ${g.n} ${mese(g)}</span>${bottoneTema()}</div><h1>${esc(g.titolo)}</h1>${k === null ? `<p class="frase">${esc(g.frase)}</p>` : ''}</div>
   ${cartaDi(g)}<section class="scheda" aria-live="polite">${scheda()}</section>
