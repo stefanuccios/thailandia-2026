@@ -236,7 +236,7 @@ P.documento = id => {
   const b = BIGLIETTI.find(x => x.id === id), k = b ? b.k : id, D = riserva('documenti', k);
   if (!D) return SEG ? P.biglietti() : P.sblocca();
   const x = D[dq] || D[0], q = x.q && (Array.isArray(x.q) ? x.q : x.q[id]), titolo = b ? b.a ? `${b.da} - ${b.a}` : b.da : 'Polizza';
-  return `<div class="capo" ${ALTO}><div class="su"><a class="filo" href="${b ? '#biglietto/' + id : '#aiuto'}">Torna indietro</a><span>${b ? b.d : ''}</span></div><h1 class="doc">${esc(titolo)}</h1></div>
+  return `<div class="capo" ${ALTO}><div class="su"><a class="filo" data-indietro href="${b ? '#biglietto/' + id : '#aiuto'}">Torna indietro</a><span>${b ? b.d : ''}</span></div><h1 class="doc">${esc(titolo)}</h1></div>
   ${D.length > 1 ? `<div class="fila"><div class="scelta">${D.map((y, i) => `<button data-dq="${i}" aria-pressed="${y === x}">${y.t}</button>`).join('')}</div></div>` : ''}
   ${q ? `<section class="passa">${foglio(q, `Codice da far leggere, ${x.t}`, q[1] > q[2] * 1.3 ? 'barre' : 'qr')}${x.s ? `<p>${esc(x.s)}</p>` : ''}</section>` : ''}
   ${x.p.map((p, i) => foglio(p, `${titolo}, ${x.t}, pagina ${i + 1}`)).join('')}
@@ -266,7 +266,33 @@ P.aiuto = () => {
 };
 
 /* ---------- navigazione ---------- */
-function mostra(su = true) {
+/* L'indietro risale di livello, non ripercorre ogni tocco: Oggi, sezione o giorno, scheda, documento.
+   Sullo stesso livello la pagina si sostituisce. Al massimo tre passi, poi si esce.
+   history.state: p = le pagine sotto questa, compresa; y = dove si era arrivati a leggere */
+const LIVELLO = { giorno: 1, luoghi: 1, biglietti: 1, aiuto: 1, luogo: 2, biglietto: 2, sblocca: 2, documento: 3 };
+const livello = h => LIVELLO[h.slice(1).split('/')[0]] || 0, qui = () => location.hash || '#oggi', pila = () => history.state?.p || [qui()];
+let dopo = null, cima = false;
+history.scrollRestoration = 'manual';
+function vaiA(h, daMenu) {
+  const p = pila(), n = p.length - 1;
+  if (h === qui()) return scrollTo({ top: 0, behavior: 'smooth' });
+  history.replaceState({ p, y: scrollY }, '');
+  const i = p.indexOf(h), k = p.findIndex(x => livello(x) >= livello(h));
+  if (i >= 0 && i < n) { cima = daMenu; return history.go(i - n) }
+  if (k < 0) { history.pushState({ p: [...p, h] }, '', h); return mostra() }
+  const cambia = () => { history.replaceState({ p: [...p.slice(0, k), h] }, '', h); mostra() };
+  if (k === n) cambia(); else { dopo = cambia; history.go(k - n) }
+}
+addEventListener('popstate', () => {
+  if (dopo) { const f = dopo; dopo = null; return f() }
+  const y = cima ? 0 : history.state?.y || 0; cima = false; mostra(true, y);
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  if ('indietro' in a.dataset && pila().length > 1) history.back(); else vaiA(a.hash, menu.contains(a));
+});
+function mostra(su = true, y = 0) {
   const ch = location.hash.match(/^#chiave\/(.+)/);
   if (ch) { history.replaceState(null, '', '#sblocca'); apri(decodeURIComponent(ch[1])).then(si => { if (si) history.replaceState(null, '', '#biglietti'); mostra() }) }
   const [r, x] = (location.hash.slice(1) || 'oggi').split('/'), f = P[r] || P.oggi;
@@ -277,7 +303,7 @@ function mostra(su = true) {
     menu.querySelectorAll('a').forEach(a => a.hash === '#' + sez ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     const s = $('.pieghe'), c = s && s.querySelector('[aria-current]'); if (c) s.scrollLeft = c.offsetLeft - s.clientWidth / 2 + c.offsetWidth / 2;
     pag.querySelectorAll('h1,h2,h3').forEach(stringi);
-    if (su) scrollTo(0, 0);
+    if (su) scrollTo(0, y);
   };
   if (su && document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     const v = document.startViewTransition(disegna); v.ready.catch(() => {}); v.finished.catch(() => {});
@@ -321,7 +347,7 @@ document.addEventListener('change', e => {
 document.addEventListener('submit', async e => {
   if (!e.target.matches('.apri')) return; e.preventDefault();
   const st = e.target.querySelector('[role=status]'); st.textContent = 'Un attimo…';
-  if (await apri(e.target.elements.v.value)) location.hash = 'biglietti'; else st.textContent = 'Non sono queste. Ricontrollate le parole: sono sei, senza accenti.';
+  if (await apri(e.target.elements.v.value)) vaiA('#biglietti'); else st.textContent = 'Non sono queste. Ricontrollate le parole: sono sei, senza accenti.';
 });
 document.addEventListener('input', e => {
   if (!e.target.matches('.cerca')) return;
@@ -330,7 +356,6 @@ document.addEventListener('input', e => {
   document.querySelectorAll('[data-zona]').forEach(z => z.hidden = !z.querySelector('.voce:not(.via)'));
   $('[data-paese]').hidden = !!q; $('.vuoto').hidden = n > 0; $('.vuotomaps').href = maps(q + ' Thailand');
 });
-addEventListener('hashchange', () => mostra());
 document.fonts.ready.then(() => pag.querySelectorAll('h1,h2,h3').forEach(stringi));
 mostra(false); /* la prima volta subito, senza transizione */
 apri().then(si => si && mostra(false));
