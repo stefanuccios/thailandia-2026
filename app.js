@@ -192,7 +192,7 @@ async function apri(parola) {
   try {
     let grezza = mem.get('chiave') && daB64(mem.get('chiave'));
     if (parola) {
-      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(parola.toLowerCase().split(/[^a-z]+/).filter(Boolean).join('-')), 'PBKDF2', false, ['deriveBits']);
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(parola.split('chiave/').pop().toLowerCase().split(/[^a-z]+/).filter(Boolean).join('-')), 'PBKDF2', false, ['deriveBits']);
       grezza = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: daB64(RISERVATO.s), iterations: 600000 }, base, 256));
     }
     if (!grezza) return false;
@@ -235,14 +235,14 @@ let dq = 0;
 P.documento = id => {
   const b = BIGLIETTI.find(x => x.id === id), k = b ? b.k : id, D = riserva('documenti', k);
   if (!D) return SEG ? P.biglietti() : P.sblocca();
-  const x = D[dq] || D[0], q = x.q && (Array.isArray(x.q) ? x.q : x.q[id]), titolo = b ? b.a ? `${b.da} - ${b.a}` : b.da : 'Polizza';
+  const di = v => !v || Array.isArray(v) || typeof v === 'string' ? v : v[id], x = D[dq] || D[0], q = di(x.q), sotto = di(x.s), titolo = b ? b.a ? `${b.da} - ${b.a}` : b.da : 'Polizza';
   return `<div class="capo" ${ALTO}><div class="su"><a class="filo" data-indietro href="${b ? '#biglietto/' + id : '#aiuto'}">Torna indietro</a><span>${b ? b.d : ''}</span></div><h1 class="doc">${esc(titolo)}</h1></div>
   ${D.length > 1 ? `<div class="fila"><div class="scelta">${D.map((y, i) => `<button data-dq="${i}" aria-pressed="${y === x}">${y.t}</button>`).join('')}</div></div>` : ''}
-  ${q ? `<section class="passa">${foglio(q, `Codice da far leggere, ${x.t}`, q[1] > q[2] * 1.3 ? 'barre' : 'qr')}${x.s ? `<p>${esc(x.s)}</p>` : ''}</section>` : ''}
-  ${x.p.map((p, i) => foglio(p, `${titolo}, ${x.t}, pagina ${i + 1}`)).join('')}
+  ${q ? `<section class="passa">${foglio(q, `Codice da far leggere, ${x.t}`, q[1] > q[2] * 1.3 ? 'barre' : 'qr')}${sotto ? `<p>${esc(sotto)}</p>` : ''}</section>` : ''}
+  ${di(x.p).map((p, i) => foglio(p, `${titolo}, ${x.t}, pagina ${i + 1}`)).join('')}
   <p class="nota">Si ingrandisce con due dita. Funziona anche senza rete.${b && b.avviso ? ' ' + esc(b.avviso) : ''}</p>`;
 };
-P.sblocca = () => `<div class="capo" ${ALTO}><h1>Codici</h1><p class="frase">${SEG ? 'Su questo telefono sono già aperti.' : 'Aprite il link che vi ha mandato Stefano, oppure scrivete qui le sei parole. Si fa una volta sola.'}</p>
+P.sblocca = () => `<div class="capo" ${ALTO}><h1>Codici</h1><p class="frase">${SEG ? 'Su questo telefono sono già aperti.' : 'Aprite il link che vi ha mandato Stefano, oppure incollatelo qui. Vanno bene anche le sei parole. Si fa una volta sola.'}</p>
   ${SEG ? '<div class="tasti" style="margin-top:16px"><a class="tasto sen" href="#biglietti">Vai ai biglietti</a></div>' : '<form class="apri"><label class="campo"><span>Le sei parole</span><input name="v" placeholder=" " autocomplete="off" autocapitalize="none" spellcheck="false"></label><button class="tasto sen">Apri</button><p role="status"></p></form>'}</div>
   <p class="nota">Il sito è pubblico, i codici no: senza le parole chi trova la pagina vede solo il programma.</p>`;
 
@@ -362,14 +362,14 @@ apri().then(si => si && mostra(false));
 /* invito a installare: Android lo fa con un tocco, su iPhone si puo' solo spiegare come */
 const inst = $('#installa'), daApp = matchMedia('(display-mode:standalone)').matches || navigator.standalone, iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
 let invito = null;
-const invita = () => {
+const invita = (spiega = iphone) => {
   if (daApp || mem.get('noinstalla')) return;
-  inst.innerHTML = `<div><b>Mettetela sul telefono</b><p>${iphone ? 'Toccate Condividi, poi “Aggiungi alla schermata Home”. Si apre come un’app, anche senza rete.' : 'Si apre come un’app, anche senza rete.'}</p></div><div class="tasti">${iphone ? '' : '<button class="tasto sen" data-installa>Installa</button>'}<button class="tasto" data-noinstalla>${iphone ? 'Ho capito' : 'Non ora'}</button></div>`;
+  inst.innerHTML = `<div><b>Mettetela sul telefono</b><p>${iphone ? 'In Safari toccate Condividi, poi “Aggiungi alla schermata Home”. Se l’app chiede le sei parole, incollate il link.' : spiega ? 'Aprite il link in Chrome, non dentro WhatsApp. Poi i tre puntini in alto e “Aggiungi a schermata Home”.' : 'Si apre come un’app, anche senza rete.'}</p></div><div class="tasti">${spiega ? '' : '<button class="tasto sen" data-installa>Installa</button>'}<button class="tasto" data-noinstalla>${spiega ? 'Ho capito' : 'Non ora'}</button></div>`;
   inst.hidden = false;
 };
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); invito = e; invita() });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); invito = e; invita(false) });
 addEventListener('appinstalled', () => { inst.hidden = true });
-if (iphone) invita();
+if (iphone) invita(); else if (/Android/.test(navigator.userAgent)) setTimeout(() => invito || invita(true), 5000); /* chi non riceve l'invito dal browser: gli si spiega il menu */
 /* aggiornamenti: si cercano ogni volta che si riapre l'app, e la pagina si ricarica da sola */
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const gia = navigator.serviceWorker.controller; let fatto = false;
